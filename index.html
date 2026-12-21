@@ -1,1405 +1,1249 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UTPL | Invitación Oficial — Cena Navideña 2026</title>
-
-    <!-- Tipografías Editorial & Gala -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- Iconos y Tailwind -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        gala: {
-                            obsidian: '#040B1A',
-                            midnight: '#091836',
-                            navy: '#0F2552',
-                            champagne: '#F5E6C4',
-                            gold: '#C89B42',
-                            goldLight: '#EDD294',
-                            goldDark: '#8B651E',
-                            cream: '#FCF9F2',
-                            sand: '#F3ECE0',
-                            ink: '#0B162E'
-                        }
-                    },
-                    fontFamily: {
-                        serif: ['Cinzel', 'serif'],
-                        editorial: ['"Cormorant Garamond"', 'serif'],
-                        script: ['"Great Vibes"', 'cursive'],
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                    }
-                }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Odontostetic by Danny Paredes · Quito</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0fafa',
+              100: '#d7f1f0',
+              200: '#b0e3e1',
+              500: '#149a99',
+              600: '#0c7c7b',
+              700: '#0b6364',
+              800: '#0e4f51',
+              900: '#0b3236',
+              950: '#071f22'
             }
+          }
         }
-    </script>
-
-    <!-- Librería de Confeti Festivo Ligero -->
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
-
-    <style>
-        * {
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        body {
-            margin: 0;
-            min-height: 100vh;
-            background-color: #040B1A;
-            background-image:
-                radial-gradient(ellipse at 50% 0%, rgba(237, 210, 148, 0.16) 0%, transparent 55%),
-                radial-gradient(circle at 15% 45%, rgba(29, 78, 216, 0.16) 0%, transparent 45%),
-                radial-gradient(circle at 85% 75%, rgba(200, 155, 66, 0.14) 0%, transparent 50%),
-                linear-gradient(180deg, #030814 0%, #091836 50%, #040B1A 100%);
-            color: #FCF9F2;
-            overflow-x: hidden;
-        }
-
-        /* Canvas de Partículas Doradas y Nieve Sutil */
-        #ambient-canvas {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        /* Tarjeta Arquitectónica de Invitación Oficial */
-        .gala-monolith {
-            background: linear-gradient(180deg, #051128 0%, #091D42 35%, #FCF9F2 35.1%, #F5EFE4 100%);
-            box-shadow:
-                0 45px 110px -20px rgba(0, 0, 0, 0.94),
-                0 0 0 1.5px rgba(237, 210, 148, 0.65),
-                0 0 100px rgba(200, 155, 66, 0.2);
-        }
-
-        @media (min-width: 768px) {
-            .gala-monolith {
-                background: linear-gradient(180deg, #051128 0%, #091D42 37%, #FCF9F2 37.1%, #F5EFE4 100%);
-            }
-        }
-
-        /* Pantalla de Apertura / Sello Imperial */
-        .envelope-curtain {
-            background:
-                radial-gradient(circle at 50% 42%, rgba(237, 210, 148, 0.22) 0%, transparent 58%),
-                linear-gradient(165deg, #030A18 0%, #081A3D 52%, #030A18 100%);
-            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s;
-        }
-        .envelope-curtain.opened {
-            opacity: 0;
-            transform: scale(1.06);
-            visibility: hidden;
-            pointer-events: none;
-        }
-
-        /* Esquinas Filigrana Dorada */
-        .filigree-corner {
-            position: absolute;
-            width: 34px;
-            height: 34px;
-            border-color: rgba(237, 210, 148, 0.65);
-            pointer-events: none;
-            z-index: 35;
-        }
-        .filigree-tl { top: 18px; left: 18px; border-top-width: 2px; border-left-width: 2px; border-top-left-radius: 14px; }
-        .filigree-tr { top: 18px; right: 18px; border-top-width: 2px; border-right-width: 2px; border-top-right-radius: 14px; }
-        .filigree-bl { bottom: 18px; left: 18px; border-bottom-width: 2px; border-left-width: 2px; border-bottom-left-radius: 14px; }
-        .filigree-br { bottom: 18px; right: 18px; border-bottom-width: 2px; border-right-width: 2px; border-bottom-right-radius: 14px; }
-
-        /* Texto en Pan de Oro Metálico */
-        .gold-foil {
-            background: linear-gradient(115deg, #9A6E1F 5%, #F8E5B4 32%, #C89B42 52%, #FFF5D6 74%, #8B651E 96%);
-            background-size: 220% auto;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: foilShimmer 6s linear infinite;
-        }
-
-        @keyframes foilShimmer {
-            0% { background-position: 220% center; }
-            100% { background-position: -220% center; }
-        }
-
-        /* Sello de Lacre / Medallón Imperial */
-        .imperial-crest {
-            background: radial-gradient(circle at 30% 30%, #F8E5B4 0%, #C89B42 55%, #845D17 100%);
-            box-shadow:
-                0 12px 28px rgba(0, 0, 0, 0.45),
-                inset 0 2px 4px rgba(255, 255, 255, 0.65),
-                0 0 0 4px rgba(237, 210, 148, 0.22);
-        }
-
-        /* Tarjetas de Detalle Editorial */
-        .detail-glass {
-            background: rgba(255, 255, 255, 0.92);
-            border: 1px solid rgba(200, 155, 66, 0.45);
-            box-shadow: 0 16px 35px -12px rgba(9, 24, 54, 0.12);
-        }
-
-        .detail-navy {
-            background: linear-gradient(155deg, #07132B 0%, #0F2757 60%, #061024 100%);
-            border: 1.5px solid #D9B365;
-            box-shadow: 0 20px 40px -12px rgba(7, 19, 43, 0.45);
-        }
-
-        /* Sección Amigo Secreto */
-        .secret-vault {
-            background:
-                radial-gradient(circle at 90% 10%, rgba(237, 210, 148, 0.18) 0%, transparent 50%),
-                linear-gradient(145deg, #061129 0%, #0D2352 55%, #050E22 100%);
-            border: 1.5px solid #D9B365;
-            box-shadow: 0 26px 50px -14px rgba(4, 11, 26, 0.5);
-        }
-
-        /* Botón Dorado Principal */
-        .btn-champagne {
-            position: relative;
-            overflow: hidden;
-            background: linear-gradient(135deg, #F4DFAA 0%, #C89B42 55%, #9E7324 100%);
-            color: #061129;
-            box-shadow: 0 12px 28px -6px rgba(200, 155, 66, 0.5);
-            transition: transform 0.25s ease, filter 0.25s ease;
-        }
-        .btn-champagne:hover {
-            transform: translateY(-2px);
-            filter: brightness(1.06);
-        }
-
-        /* Botón Azul Noche */
-        .btn-midnight {
-            background: linear-gradient(135deg, #07132B 0%, #112C63 50%, #061024 100%);
-            color: #F5E6C4;
-            border: 1px solid #C89B42;
-            box-shadow: 0 14px 30px -10px rgba(7, 19, 43, 0.45);
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
-        .btn-midnight:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 20px 38px -10px rgba(7, 19, 43, 0.6);
-        }
-
-        /* Animaciones de Entrada y Revelación */
-        .reveal {
-            opacity: 0;
-            transform: translateY(20px);
-            animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        .d-1 { animation-delay: 0.08s; }
-        .d-2 { animation-delay: 0.2s; }
-        .d-3 { animation-delay: 0.32s; }
-        .d-4 { animation-delay: 0.44s; }
-
-        @keyframes fadeUp {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes giftPop {
-            0% { opacity: 0; transform: scale(0.92) translateY(8px); }
-            100% { opacity: 1; transform: scale(1) translateY(0); }
-        }
-        .gift-reveal-anim {
-            animation: giftPop 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-
-        /* Modales */
-        .modal-backdrop {
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.28s ease;
-        }
-        .modal-backdrop.active {
-            opacity: 1;
-            pointer-events: auto;
-        }
-        .modal-card {
-            transform: translateY(20px) scale(0.97);
-            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .modal-backdrop.active .modal-card {
-            transform: translateY(0) scale(1);
-        }
-
-        /* Toast */
-        .toast-msg {
-            transform: translate(-50%, 100px);
-            opacity: 0;
-            transition: all 0.32s ease;
-        }
-        .toast-msg.visible {
-            transform: translate(-50%, 0);
-            opacity: 1;
-        }
-    </style>
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: #f4fafa;
+      color: #0b2226;
+    }
+    .gradient-brand {
+      background: linear-gradient(135deg, #0b3236 0%, #0c7c7b 55%, #149a99 100%);
+    }
+    .gradient-soft {
+      background: linear-gradient(180deg, #f0fafa 0%, #ffffff 100%);
+    }
+    .hidden-view {
+      display: none !important;
+    }
+  </style>
 </head>
-<body class="font-sans antialiased selection:bg-gala-goldLight selection:text-gala-obsidian">
+<body class="min-h-screen flex flex-col selection:bg-brand-600 selection:text-white">
 
-    <!-- Partículas Doradas y Destellos Ambientales -->
-    <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <!-- Toast -->
+  <div id="toast" class="fixed top-5 right-5 z-[60] hidden px-4 py-3 rounded-2xl shadow-xl border text-xs font-semibold items-center gap-2 transition-all"></div>
 
-    <!-- =========================================================
-         PORTADA DE APERTURA CON SELLO IMPERIAL DE LACRE
-         ========================================================= -->
-    <div id="envelope-overlay" class="envelope-curtain fixed inset-0 z-50 flex flex-col items-center justify-center p-6 text-center overflow-hidden">
-        <!-- Marco fino exterior -->
-        <div class="absolute inset-4 sm:inset-8 border border-gala-goldLight/35 rounded-3xl pointer-events-none"></div>
-
-        <!-- Rama Navideña Esquina Superior Izquierda (Portada) -->
-        <svg class="absolute top-0 left-0 w-44 h-44 sm:w-64 sm:h-64 pointer-events-none opacity-95" viewBox="0 0 260 260" fill="none">
-            <defs>
-                <radialGradient id="goldOrnament" cx="35%" cy="30%" r="70%">
-                    <stop offset="0%" stop-color="#FFF6D6"/>
-                    <stop offset="45%" stop-color="#DFB868"/>
-                    <stop offset="85%" stop-color="#9A6D1F"/>
-                    <stop offset="100%" stop-color="#6E4A0E"/>
-                </radialGradient>
-                <radialGradient id="hollyBerry" cx="35%" cy="30%" r="70%">
-                    <stop offset="0%" stop-color="#FF6B6B"/>
-                    <stop offset="50%" stop-color="#B91C1C"/>
-                    <stop offset="100%" stop-color="#630D0D"/>
-                </radialGradient>
-            </defs>
-            <!-- Agujas de pino -->
-            <g stroke="#143D29" stroke-width="3.5" stroke-linecap="round">
-                <path d="M-10 20 Q 90 35 190 15"/>
-                <path d="M15 -10 Q 30 95 15 195"/>
-                <path d="M10 15 Q 80 75 135 125"/>
-            </g>
-            <g stroke="#1F5C3E" stroke-width="2" stroke-linecap="round">
-                <path d="M25 22 L42 6 M45 25 L65 8 M68 27 L88 10 M92 26 L112 10 M116 24 L136 8 M140 21 L160 6"/>
-                <path d="M25 28 L45 44 M48 31 L68 48 M72 32 L92 49 M96 30 L116 46 M120 27 L140 42"/>
-                <path d="M22 45 L6 62 M24 68 L8 86 M25 92 L9 110 M24 116 L8 134 M22 140 L7 158"/>
-                <path d="M28 48 L46 66 M30 72 L48 90 M30 96 L48 114 M28 120 L45 138"/>
-                <path d="M45 45 L72 38 M65 62 L92 55 M85 80 L112 72 M42 65 L35 92 M62 82 L55 110"/>
-            </g>
-            <!-- Bayas rojas -->
-            <circle cx="96" cy="24" r="5.5" fill="url(#hollyBerry)"/>
-            <circle cx="105" cy="30" r="5" fill="url(#hollyBerry)"/>
-            <circle cx="95" cy="34" r="4.5" fill="url(#hollyBerry)"/>
-            <circle cx="24" cy="112" r="5.5" fill="url(#hollyBerry)"/>
-            <circle cx="32" cy="120" r="5" fill="url(#hollyBerry)"/>
-            <!-- Lazo dorado y esfera -->
-            <path d="M58 52 C 36 36, 26 56, 54 62 C 28 70, 42 86, 58 64 C 74 86, 88 70, 62 62 C 90 56, 80 36, 58 52 Z" fill="url(#goldOrnament)"/>
-            <line x1="58" y1="64" x2="58" y2="82" stroke="#EDD294" stroke-width="1.5"/>
-            <rect x="53" y="80" width="10" height="6" rx="1.5" fill="#C89B42"/>
-            <circle cx="58" cy="108" r="23" fill="url(#goldOrnament)"/>
-            <ellipse cx="50" cy="99" rx="6" ry="3.5" transform="rotate(-30 50 99)" fill="#FFFBEB" opacity="0.65"/>
-        </svg>
-
-        <!-- Campanas Navideñas Esquina Superior Derecha (Portada) -->
-        <svg class="absolute top-0 right-0 w-40 h-44 sm:w-56 sm:h-60 pointer-events-none opacity-95" viewBox="0 0 220 240" fill="none">
-            <g stroke="#143D29" stroke-width="3.5" stroke-linecap="round">
-                <path d="M230 25 Q 160 45 105 95"/>
-                <path d="M225 65 Q 175 95 135 145"/>
-            </g>
-            <g stroke="#1F5C3E" stroke-width="2" stroke-linecap="round">
-                <path d="M195 38 L178 20 M175 50 L158 32 M155 64 L138 46 M135 78 L118 62"/>
-                <path d="M192 44 L208 62 M172 56 L188 74 M152 70 L168 88 M185 88 L168 72 M165 108 L148 92"/>
-            </g>
-            <line x1="154" y1="0" x2="154" y2="56" stroke="#EDD294" stroke-width="2" stroke-dasharray="3 2"/>
-            <!-- Campana izquierda -->
-            <g transform="translate(132, 66) rotate(14)">
-                <path d="M0 0 C -14 2, -18 24, -26 36 L 26 36 C 18 24, 14 2, 0 0 Z" fill="url(#goldOrnament)"/>
-                <ellipse cx="0" cy="36" rx="26" ry="5" fill="#8B651E"/>
-                <circle cx="0" cy="39" r="5" fill="#F8E5B4"/>
-            </g>
-            <!-- Campana derecha -->
-            <g transform="translate(168, 72) rotate(-14)">
-                <path d="M0 0 C -14 2, -18 24, -26 36 L 26 36 C 18 24, 14 2, 0 0 Z" fill="url(#goldOrnament)"/>
-                <ellipse cx="0" cy="36" rx="26" ry="5" fill="#8B651E"/>
-                <circle cx="0" cy="39" r="5" fill="#F8E5B4"/>
-            </g>
-            <!-- Lazo dorado superior -->
-            <path d="M154 54 C 134 40, 126 58, 150 62 C 128 68, 140 82, 154 64 C 168 82, 180 68, 158 62 C 182 58, 174 40, 154 54 Z" fill="url(#goldOrnament)"/>
-        </svg>
-
-        <div class="relative z-10 max-w-md w-full flex flex-col items-center">
-            <span class="font-serif text-sm sm:text-base font-extrabold uppercase tracking-[0.22em] gold-foil mb-2 leading-snug max-w-xs sm:max-w-sm">
-                Universidad Técnica Particular de Loja
-            </span>
-
-            <div class="flex items-center gap-3 w-48 justify-center my-1.5">
-                <span class="h-[1px] flex-1 bg-gala-goldLight/55"></span>
-                <i class="fa-solid fa-tree text-gala-goldLight text-xs"></i>
-                <span class="h-[1px] flex-1 bg-gala-goldLight/55"></span>
-            </div>
-
-            <h2 class="font-script text-5xl sm:text-6xl gold-foil py-1 leading-tight">
-                Cena Navideña
-            </h2>
-            <p class="font-editorial italic text-xl sm:text-2xl text-amber-100/95 mb-7">
-                ¡Vive la Magia de la Navidad!
-            </p>
-
-            <!-- Sello de Lacre Interactivo -->
-            <button
-                onclick="abrirSobreInvitacion()"
-                aria-label="Abrir Invitación Oficial"
-                class="group relative w-24 h-24 sm:w-28 sm:h-28 rounded-full imperial-crest flex flex-col items-center justify-center text-gala-obsidian cursor-pointer transition-transform duration-300 hover:scale-105 active:scale-95 mb-6"
-            >
-                <span class="absolute -inset-2 rounded-full border border-gala-goldLight/45 animate-ping opacity-30"></span>
-                <i class="fa-solid fa-gift text-xl sm:text-2xl mb-1 text-gala-obsidian"></i>
-                <span class="text-[9px] font-extrabold uppercase tracking-[0.24em]">
-                    Abrir
-                </span>
-            </button>
-
-            <button
-                onclick="abrirSobreInvitacion()"
-                class="px-7 py-3 rounded-full bg-gala-obsidian/80 hover:bg-gala-obsidian border border-gala-goldLight/75 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.24em] text-gala-goldLight shadow-lg transition cursor-pointer"
-            >
-                Haz clic aquí para descubrir tu invitación
-            </button>
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-brand-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <button type="button" onclick="navigateTo('home')" class="flex items-center gap-3 text-left group">
+        <img
+          src="https://scontent.fuio13-1.fna.fbcdn.net/v/t39.30808-6/825340731_1679695597499665_8403731109363680448_n.jpg?stp=dst-jpg_tt6&cstp=mx1254x1254&ctp=s1254x1254&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=fw5FH_imSXkQ7kNvwFOqrP7&_nc_oc=AdqJ7EDulkq3VX_EN0Tw5Ib_oLvRMVNweB88xaVKeHW1jV6a4SUHBV139o1zLVw7AL8&_nc_zt=23&_nc_ht=scontent.fuio13-1.fna&_nc_gid=rCJmDJDBzYrDF74mmkk53Q&_nc_ss=70389&oh=00_AQXId1T4FIOl2t4PmJkxl8q1zXx8Xr2k8DNHkFa4LOyZLQ&oe=6B2F0255"
+          alt="Logo Odontostetic"
+          class="w-10 h-10 rounded-xl object-cover border border-brand-200 shadow-sm group-hover:scale-105 transition-transform"
+        />
+        <div>
+          <span class="font-extrabold text-lg tracking-tight text-brand-950 block leading-none">Odontostetic</span>
+          <span class="text-[11px] font-semibold uppercase tracking-widest text-brand-600">by Danny Paredes · Quito</span>
         </div>
+      </button>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          type="button"
+          onclick="navigateTo('simulator')"
+          class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-md shadow-brand-600/20 transition-all"
+        >
+          Simulador de Sonrisa
+        </button>
+        <button
+          type="button"
+          onclick="toggleMenu(true)"
+          aria-label="Abrir menú"
+          class="p-2.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-900 border border-brand-100 transition-colors"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
     </div>
+  </header>
 
-    <!-- =========================================================
-         INVITACIÓN OFICIAL — CENA NAVIDEÑA UTPL 2026
-         ========================================================= -->
-    <main class="relative z-10 min-h-screen w-full flex flex-col items-center justify-center py-6 sm:py-10 px-3 sm:px-6">
-
-        <article class="reveal relative w-full max-w-[480px] md:max-w-[820px] rounded-[30px] sm:rounded-[36px] overflow-hidden gala-monolith">
-
-            <!-- Filete Interior de Joyería + Esquinas Filigrana -->
-            <div class="absolute inset-3 sm:inset-4 border border-gala-gold/45 rounded-[22px] sm:rounded-[28px] pointer-events-none z-30"></div>
-            <div class="filigree-corner filigree-tl"></div>
-            <div class="filigree-corner filigree-tr"></div>
-            <div class="filigree-corner filigree-bl"></div>
-            <div class="filigree-corner filigree-br"></div>
-
-            <!-- =====================================================
-                 ENCABEZADO DE GALA: ESTILO POSTAL NAVIDEÑA UTPL
-                 ===================================================== -->
-            <header class="relative pt-9 pb-11 sm:pt-11 sm:pb-13 px-6 sm:px-12 text-center text-white overflow-hidden">
-
-                <!-- Resplandor Superior -->
-                <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-[540px] h-[280px] bg-gala-goldLight/15 blur-3xl rounded-full pointer-events-none"></div>
-
-                <!-- Rama Navideña Izquierda (Header) -->
-                <svg class="absolute top-0 left-0 w-36 h-36 sm:w-52 sm:h-52 pointer-events-none opacity-95 z-10" viewBox="0 0 260 260" fill="none">
-                    <g stroke="#143D29" stroke-width="3.5" stroke-linecap="round">
-                        <path d="M-10 20 Q 90 35 190 15"/>
-                        <path d="M15 -10 Q 30 95 15 195"/>
-                        <path d="M10 15 Q 80 75 135 125"/>
-                    </g>
-                    <g stroke="#1F5C3E" stroke-width="2" stroke-linecap="round">
-                        <path d="M25 22 L42 6 M45 25 L65 8 M68 27 L88 10 M92 26 L112 10 M116 24 L136 8 M140 21 L160 6"/>
-                        <path d="M25 28 L45 44 M48 31 L68 48 M72 32 L92 49 M96 30 L116 46 M120 27 L140 42"/>
-                        <path d="M22 45 L6 62 M24 68 L8 86 M25 92 L9 110 M24 116 L8 134 M22 140 L7 158"/>
-                        <path d="M28 48 L46 66 M30 72 L48 90 M30 96 L48 114 M28 120 L45 138"/>
-                    </g>
-                    <circle cx="96" cy="24" r="5.5" fill="url(#hollyBerry)"/>
-                    <circle cx="105" cy="30" r="5" fill="url(#hollyBerry)"/>
-                    <circle cx="95" cy="34" r="4.5" fill="url(#hollyBerry)"/>
-                    <circle cx="24" cy="112" r="5.5" fill="url(#hollyBerry)"/>
-                    <circle cx="32" cy="120" r="5" fill="url(#hollyBerry)"/>
-                    <path d="M58 52 C 36 36, 26 56, 54 62 C 28 70, 42 86, 58 64 C 74 86, 88 70, 62 62 C 90 56, 80 36, 58 52 Z" fill="url(#goldOrnament)"/>
-                    <line x1="58" y1="64" x2="58" y2="82" stroke="#EDD294" stroke-width="1.5"/>
-                    <rect x="53" y="80" width="10" height="6" rx="1.5" fill="#C89B42"/>
-                    <circle cx="58" cy="108" r="22" fill="url(#goldOrnament)"/>
-                    <ellipse cx="50" cy="99" rx="5.5" ry="3" transform="rotate(-30 50 99)" fill="#FFFBEB" opacity="0.65"/>
-                </svg>
-
-                <!-- Campanas Doradas Derecha (Header) -->
-                <svg class="absolute top-0 right-0 w-32 h-36 sm:w-48 sm:h-52 pointer-events-none opacity-95 z-10" viewBox="0 0 220 240" fill="none">
-                    <g stroke="#143D29" stroke-width="3.5" stroke-linecap="round">
-                        <path d="M230 25 Q 160 45 105 95"/>
-                        <path d="M225 65 Q 175 95 135 145"/>
-                    </g>
-                    <g stroke="#1F5C3E" stroke-width="2" stroke-linecap="round">
-                        <path d="M195 38 L178 20 M175 50 L158 32 M155 64 L138 46 M135 78 L118 62"/>
-                        <path d="M192 44 L208 62 M172 56 L188 74 M152 70 L168 88"/>
-                    </g>
-                    <line x1="154" y1="0" x2="154" y2="56" stroke="#EDD294" stroke-width="2" stroke-dasharray="3 2"/>
-                    <g transform="translate(132, 66) rotate(14)">
-                        <path d="M0 0 C -14 2, -18 24, -26 36 L 26 36 C 18 24, 14 2, 0 0 Z" fill="url(#goldOrnament)"/>
-                        <ellipse cx="0" cy="36" rx="26" ry="5" fill="#8B651E"/>
-                        <circle cx="0" cy="39" r="5" fill="#F8E5B4"/>
-                    </g>
-                    <g transform="translate(168, 72) rotate(-14)">
-                        <path d="M0 0 C -14 2, -18 24, -26 36 L 26 36 C 18 24, 14 2, 0 0 Z" fill="url(#goldOrnament)"/>
-                        <ellipse cx="0" cy="36" rx="26" ry="5" fill="#8B651E"/>
-                        <circle cx="0" cy="39" r="5" fill="#F8E5B4"/>
-                    </g>
-                    <path d="M154 54 C 134 40, 126 58, 150 62 C 128 68, 140 82, 154 64 C 168 82, 180 68, 158 62 C 182 58, 174 40, 154 54 Z" fill="url(#goldOrnament)"/>
-                </svg>
-
-                <!-- Emblema Institucional en Relieve Dorado -->
-                <div class="reveal d-1 relative z-20 flex flex-col items-center">
-                    <span class="font-serif text-sm sm:text-lg md:text-xl font-extrabold uppercase tracking-[0.2em] sm:tracking-[0.24em] leading-snug max-w-xs sm:max-w-lg gold-foil drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]">
-                        Universidad Técnica Particular de Loja
-                    </span>
-
-                    <!-- Línea divisoria con arbolito dorado -->
-                    <div class="flex items-center gap-3 w-48 sm:w-64 justify-center my-2.5">
-                        <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent via-gala-goldLight to-gala-goldLight"></span>
-                        <i class="fa-solid fa-tree text-gala-goldLight text-xs"></i>
-                        <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent via-gala-goldLight to-gala-goldLight"></span>
-                    </div>
-                </div>
-
-                <!-- Títulos Caligráficos Dorados -->
-                <div class="reveal d-2 relative z-20">
-                    <h1 class="font-script text-[48px] sm:text-[66px] md:text-[74px] leading-[1.05] gold-foil py-1 drop-shadow-[0_6px_16px_rgba(0,0,0,0.5)]">
-                        Cena Navideña
-                    </h1>
-                    <p class="font-editorial italic text-[21px] sm:text-[27px] text-amber-100/95 mt-0.5 leading-tight tracking-wide">
-                        ¡Vive la Magia de la Navidad!
-                    </p>
-                </div>
-            </header>
-
-            <!-- =====================================================
-                 CUERPO DE LA INVITACIÓN: DETALLES, AGENDA Y SORTEO
-                 ===================================================== -->
-            <div class="relative z-10 px-5 pt-2 pb-8 sm:px-10 sm:pb-10 text-center text-gala-ink">
-
-                <!-- Tarjeta Editorial Principal -->
-                <div class="reveal d-2 detail-glass rounded-[24px] p-5 sm:p-7 mb-6">
-                    <p class="font-editorial italic text-[18px] sm:text-[23px] text-slate-700 leading-relaxed max-w-2xl mx-auto mb-6">
-                        "Tenemos el honor de invitarte a compartir una velada inolvidable de confraternidad, alegría y espíritu navideño junto a nuestro equipo."
-                    </p>
-
-                    <!-- Grid de 3 Pilares: Fecha, Cena de Gala y Ciudad Sede -->
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
-
-                        <!-- Fecha -->
-                        <div class="detail-navy rounded-2xl p-4 text-white flex flex-col items-center justify-center">
-                            <span class="text-[10px] font-bold uppercase tracking-[0.3em] text-gala-goldLight">
-                                Viernes
-                            </span>
-                            <span class="font-serif text-4xl sm:text-[46px] font-extrabold leading-none my-1 gold-foil">
-                                11
-                            </span>
-                            <span class="text-[11px] font-bold uppercase tracking-[0.24em] text-amber-100">
-                                Diciembre 2026
-                            </span>
-                        </div>
-
-                        <!-- Cena de Gala -->
-                        <div class="rounded-2xl bg-gala-cream border border-gala-gold/45 p-4 flex flex-col items-center justify-center">
-                            <div class="w-8 h-8 rounded-full bg-gala-midnight text-gala-goldLight flex items-center justify-center mb-1.5">
-                                <i class="fa-solid fa-champagne-glasses text-xs"></i>
-                            </div>
-                            <span class="text-[9px] font-bold uppercase tracking-[0.26em] text-slate-400">
-                                Cena de Gala
-                            </span>
-                            <span class="font-serif text-2xl sm:text-[28px] font-extrabold text-gala-midnight leading-tight mt-0.5">
-                                20:00
-                            </span>
-                            <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-gala-goldDark mt-0.5">
-                                Horas
-                            </span>
-                        </div>
-
-                        <!-- Ciudad Sede -->
-                        <div class="rounded-2xl bg-gala-cream border border-gala-gold/45 p-4 flex flex-col items-center justify-center">
-                            <div class="w-8 h-8 rounded-full bg-gala-midnight text-gala-goldLight flex items-center justify-center mb-1.5">
-                                <i class="fa-solid fa-location-dot text-xs"></i>
-                            </div>
-                            <span class="text-[9px] font-bold uppercase tracking-[0.26em] text-slate-400">
-                                Ciudad Sede
-                            </span>
-                            <span class="font-serif text-lg sm:text-[20px] font-extrabold text-gala-midnight leading-tight mt-1">
-                                SANTO DOMINGO
-                            </span>
-                        </div>
-
-                    </div>
-                </div>
-
-                <!-- Cuenta Regresiva + Botones de Itinerario y Calendario -->
-                <div class="reveal d-3 flex flex-col md:flex-row items-center justify-between gap-3.5 bg-white/85 border border-gala-gold/40 rounded-2xl p-4 sm:px-5 sm:py-4 mb-6 shadow-xs">
-                    <div class="grid grid-cols-4 gap-2 w-full md:w-auto md:min-w-[270px]">
-                        <div class="rounded-xl bg-gala-cream border border-gala-gold/35 py-2 px-1">
-                            <span id="cd-days" class="block font-serif text-base sm:text-lg font-extrabold text-gala-midnight leading-tight">--</span>
-                            <span class="text-[8px] font-bold uppercase tracking-[0.18em] text-slate-400">Días</span>
-                        </div>
-                        <div class="rounded-xl bg-gala-cream border border-gala-gold/35 py-2 px-1">
-                            <span id="cd-hours" class="block font-serif text-base sm:text-lg font-extrabold text-gala-midnight leading-tight">--</span>
-                            <span class="text-[8px] font-bold uppercase tracking-[0.18em] text-slate-400">Horas</span>
-                        </div>
-                        <div class="rounded-xl bg-gala-cream border border-gala-gold/35 py-2 px-1">
-                            <span id="cd-mins" class="block font-serif text-base sm:text-lg font-extrabold text-gala-midnight leading-tight">--</span>
-                            <span class="text-[8px] font-bold uppercase tracking-[0.18em] text-slate-400">Min</span>
-                        </div>
-                        <div class="rounded-xl bg-gala-cream border border-gala-gold/35 py-2 px-1">
-                            <span id="cd-secs" class="block font-serif text-base sm:text-lg font-extrabold text-gala-midnight leading-tight">--</span>
-                            <span class="text-[8px] font-bold uppercase tracking-[0.18em] text-slate-400">Seg</span>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-2.5 w-full md:flex-1">
-                        <button onclick="abrirModalItinerario()" class="btn-champagne py-3.5 px-3 sm:px-4 rounded-xl font-extrabold text-[10px] sm:text-[11px] uppercase tracking-[0.16em] flex items-center justify-center gap-2 cursor-pointer">
-                            <i class="fa-solid fa-clock-rotate-left text-xs"></i>
-                            <span>Ver Itinerario</span>
-                        </button>
-
-                        <button onclick="abrirModalCalendario()" class="btn-midnight py-3.5 px-3 sm:px-4 rounded-xl font-bold text-[10px] sm:text-[11px] uppercase tracking-[0.16em] flex items-center justify-center gap-2 cursor-pointer">
-                            <i class="fa-regular fa-calendar-plus text-xs text-gala-goldLight"></i>
-                            <span>Agendar</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- =====================================================
-                     GENERADOR DE AMIGO SECRETO (CÓDIGO NUMÉRICO)
-                     ===================================================== -->
-                <section aria-labelledby="titulo-amigo-secreto" class="reveal d-4 secret-vault rounded-[26px] p-5 sm:p-8 text-white text-center relative overflow-hidden mb-6">
-
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-gala-goldLight/40 mb-2.5">
-                        <i class="fa-solid fa-gift text-gala-goldLight text-xs"></i>
-                        <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.3em] text-gala-goldLight">
-                            Intercambio Navideño
-                        </span>
-                    </div>
-
-                    <h2 id="titulo-amigo-secreto" class="font-serif text-xl sm:text-2xl font-extrabold tracking-[0.06em] gold-foil">
-                        AMIGO SECRETO 2026
-                    </h2>
-
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gala-goldLight/15 border border-gala-goldLight/45 mt-2 mb-2">
-                        <i class="fa-solid fa-tag text-gala-goldLight text-[10px]"></i>
-                        <span class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.2em] text-gala-goldLight">
-                            Valor base del regalo: $20
-                        </span>
-                    </div>
-
-                    <p class="font-editorial italic text-base sm:text-lg text-amber-100/90 max-w-md mx-auto mt-1 mb-5">
-                        Ingresa tu código numérico personal de 4 dígitos para descubrir a quién sorprenderás en nuestra Cena Navideña.
-                    </p>
-
-                    <!-- Estado 1: Ingreso de Código Numérico -->
-                    <div id="vista-codigo" class="max-w-md mx-auto">
-                        <div class="flex flex-col sm:flex-row gap-2.5">
-                            <div class="relative flex-1">
-                                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-gala-goldLight/80">
-                                    <i class="fa-solid fa-hashtag text-xs"></i>
-                                </span>
-                                <input
-                                    id="input-codigo"
-                                    type="tel"
-                                    inputmode="numeric"
-                                    pattern="[0-9]*"
-                                    maxlength="6"
-                                    disabled
-                                    tabindex="-1"
-                                    placeholder="Código de 4 dígitos"
-                                    autocomplete="off"
-                                    onkeydown="if(event.key==='Enter') revelarAmigoSecreto()"
-                                    class="w-full pl-9 pr-4 py-3.5 rounded-xl bg-white/10 border border-gala-goldLight/50 text-white placeholder-amber-100/45 text-center sm:text-left font-extrabold tracking-[0.3em] text-base focus:outline-none focus:border-gala-goldLight focus:bg-white/15 transition"
-                                >
-                            </div>
-                            <button onclick="revelarAmigoSecreto()" class="btn-champagne py-3.5 px-6 rounded-xl font-extrabold text-[11px] uppercase tracking-[0.2em] flex items-center justify-center gap-2 shrink-0 cursor-pointer">
-                                <i class="fa-solid fa-wand-magic-sparkles"></i>
-                                <span>Descubrir</span>
-                            </button>
-                        </div>
-
-                        <p id="error-codigo" class="hidden text-xs font-semibold text-amber-300 mt-2.5">
-                            <i class="fa-solid fa-circle-exclamation mr-1"></i> Código no válido. Ingresa únicamente los 4 números asignados.
-                        </p>
-                    </div>
-
-                    <!-- Estado 1.5: Simulación de Tómbola en Vivo -->
-                    <div id="vista-sorteando" class="hidden max-w-md mx-auto">
-                        <div class="rounded-2xl bg-white/[0.08] border border-gala-goldLight/60 p-6 backdrop-blur-md">
-                            <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-gala-goldLight/20 border border-gala-goldLight flex items-center justify-center text-gala-goldLight">
-                                <i class="fa-solid fa-shuffle fa-spin text-lg"></i>
-                            </div>
-                            <p class="text-[10px] font-bold uppercase tracking-[0.3em] text-gala-goldLight mb-1">
-                                Generando Amigo Secreto...
-                            </p>
-                            <p class="font-editorial italic text-base text-amber-100/85 mb-3">
-                                Mezclando nombres en la tómbola navideña
-                            </p>
-                            <div class="py-3 px-4 rounded-xl bg-gala-obsidian/90 border border-gala-goldLight/50 shadow-inner">
-                                <span id="ruleta-nombre" class="font-serif text-base sm:text-lg font-bold tracking-wider text-amber-100 block">
-                                    SORTEANDO...
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Estado 2: Resultado Revelado -->
-                    <div id="vista-resultado" class="hidden gift-reveal-anim max-w-md mx-auto">
-                        <div class="rounded-2xl bg-white/[0.08] border border-gala-goldLight/50 p-5 backdrop-blur-md">
-                            <p class="text-[10px] font-bold uppercase tracking-[0.28em] text-gala-champagne mb-1">
-                                Hola, <span id="res-participante" class="text-white"></span>
-                            </p>
-                            <p class="font-editorial italic text-lg text-amber-100/90 mb-2">
-                                Tu Amigo Secreto esta Navidad es:
-                            </p>
-                            <div class="py-3.5 px-4 rounded-xl bg-gala-obsidian/85 border border-gala-goldLight shadow-inner my-2">
-                                <span id="res-amigo-secreto" class="font-serif text-lg sm:text-xl font-extrabold tracking-wide gold-foil block">
-                                    ---
-                                </span>
-                            </div>
-                            <p class="text-[11px] text-amber-100/85 mt-2">
-                                <i class="fa-solid fa-gift text-gala-goldLight mr-1"></i> Valor base sugerido: <strong class="text-gala-goldLight">$20</strong> • Guarda este secreto hasta la cena.
-                            </p>
-                        </div>
-
-                        <button onclick="ocultarResultado()" class="mt-3.5 inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.24em] text-gala-goldLight/85 hover:text-gala-goldLight transition cursor-pointer">
-                            <i class="fa-solid fa-eye-slash"></i>
-                            <span>Ocultar pantalla</span>
-                        </button>
-                    </div>
-
-                    <!-- Acceso Discreto a Coordinación -->
-                    <div class="mt-5 pt-3.5 border-t border-white/10 flex items-center justify-center">
-                        <button onclick="abrirModalOrganizador()" class="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-amber-100/60 hover:text-gala-goldLight transition cursor-pointer">
-                            <i class="fa-solid fa-shield-halved text-[10px]"></i>
-                            <span>Panel de Códigos (Coordinación)</span>
-                        </button>
-                    </div>
-
-                </section>
-
-                <!-- Firma Institucional -->
-                <footer class="reveal d-4 pt-3 border-t border-gala-gold/30 flex items-center justify-center md:justify-end">
-                    <div class="inline-flex items-center gap-2">
-                        <span class="w-1.5 h-1.5 rounded-full bg-gala-gold"></span>
-                        <p class="font-serif font-bold text-sm sm:text-base tracking-[0.28em] text-gala-midnight">
-                            UTPL
-                        </p>
-                    </div>
-                </footer>
-
-            </div>
-
-            <!-- Rama Navideña Decorativa Esquina Inferior Derecha -->
-            <svg class="absolute bottom-0 right-0 w-28 h-28 sm:w-36 sm:h-36 pointer-events-none opacity-85 z-20" viewBox="0 0 180 180" fill="none">
-                <g stroke="#143D29" stroke-width="3" stroke-linecap="round">
-                    <path d="M185 155 Q 115 150 55 170"/>
-                    <path d="M165 185 Q 155 115 172 60"/>
-                </g>
-                <g stroke="#1F5C3E" stroke-width="1.8" stroke-linecap="round">
-                    <path d="M150 156 L134 140 M128 158 L112 142 M106 161 L90 146 M84 165 L68 150"/>
-                    <path d="M162 145 L146 130 M164 124 L148 108 M166 102 L150 86"/>
-                </g>
-                <circle cx="112" cy="146" r="4.5" fill="url(#hollyBerry)"/>
-                <circle cx="120" cy="140" r="4" fill="url(#hollyBerry)"/>
-                <circle cx="144" cy="144" r="16" fill="url(#goldOrnament)"/>
-                <ellipse cx="139" cy="138" rx="4" ry="2.2" transform="rotate(-30 139 138)" fill="#FFFBEB" opacity="0.65"/>
+  <!-- Slide-out Hamburger Drawer -->
+  <div id="drawer" class="fixed inset-0 z-50 hidden justify-end">
+    <div class="absolute inset-0 bg-brand-950/60 backdrop-blur-sm" onclick="toggleMenu(false)"></div>
+    <aside class="relative w-full max-w-xs bg-white h-full shadow-2xl p-6 flex flex-col justify-between">
+      <div class="space-y-6">
+        <div class="flex items-center justify-between border-b border-brand-100 pb-4">
+          <span class="font-extrabold text-brand-950 text-lg">Menú Principal</span>
+          <button type="button" onclick="toggleMenu(false)" class="p-2 rounded-xl hover:bg-brand-50 text-brand-700">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
-        </article>
-    </main>
+          </button>
+        </div>
 
-    <!-- =========================================================
-         MODAL DE ITINERARIO COMPLETO (VIERNES 11 Y SÁBADO 12)
-         ========================================================= -->
-    <div id="itinerary-modal" class="modal-backdrop fixed inset-0 z-50 bg-gala-obsidian/85 backdrop-blur-md flex items-center justify-center p-4" onclick="cerrarModalItinerario()">
-        <div class="modal-card relative w-full max-w-lg rounded-3xl bg-gala-cream border-2 border-gala-gold p-6 sm:p-8 shadow-2xl text-gala-ink max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+        <nav class="space-y-2.5">
+          <button type="button" onclick="navigateTo('home')" class="w-full text-left p-3.5 rounded-2xl bg-brand-50 hover:bg-brand-100 text-brand-950 transition-all">
+            <p class="font-bold text-sm">Inicio & Experiencia</p>
+            <p class="text-[11px] text-brand-700">Portada, tratamientos y sedes Quito</p>
+          </button>
+          <button type="button" onclick="navigateTo('simulator')" class="w-full text-left p-3.5 rounded-2xl bg-brand-50 hover:bg-brand-100 text-brand-950 transition-all">
+            <p class="font-bold text-sm">Simulador de Sonrisa IA</p>
+            <p class="text-[11px] text-brand-700">Cámara en vivo y comparador</p>
+          </button>
+          <button type="button" id="drawer-auth-btn" onclick="handleDrawerAuthClick()" class="w-full text-left p-3.5 rounded-2xl bg-brand-900 hover:bg-brand-800 text-white transition-all">
+            <p class="font-bold text-sm" id="drawer-auth-title">Iniciar Sesión</p>
+            <p class="text-[11px] text-brand-200" id="drawer-auth-desc">Doctores, secretaría y pacientes</p>
+          </button>
+        </nav>
+      </div>
 
-            <button onclick="cerrarModalItinerario()" aria-label="Cerrar Itinerario" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-gala-midnight/10 hover:bg-gala-midnight/20 flex items-center justify-center text-gala-midnight transition cursor-pointer">
-                <i class="fa-solid fa-xmark"></i>
+      <div class="space-y-3 pt-4 border-t border-brand-100">
+        <button id="drawer-logout-btn" type="button" onclick="logout()" class="hidden w-full py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs">
+          Cerrar Sesión
+        </button>
+        <a
+          href="https://wa.me/593995096284?text=Hola%20Odontostetic%20by%20Danny%20Paredes,%20deseo%20agendar%20una%20cita%20de%20diagn%C3%B3stico."
+          target="_blank"
+          rel="noreferrer"
+          class="w-full py-3 rounded-xl gradient-brand text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-brand-600/20"
+        >
+          Agendar por WhatsApp
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 pb-24">
+
+    <!-- ==================== VIEW: HOME ==================== -->
+    <section id="view-home" class="space-y-16 sm:space-y-20">
+      <!-- Hero -->
+      <div class="rounded-[2rem] overflow-hidden gradient-soft border border-brand-200/80 shadow-lg shadow-brand-900/5 grid grid-cols-1 lg:grid-cols-12 items-center">
+        <div class="lg:col-span-6 p-6 sm:p-10 lg:p-14 space-y-5">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-100/80 border border-brand-200 text-brand-800 text-xs font-semibold">
+            Odontología Estética y General · Quito, Ecuador
+          </span>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.12] tracking-tight text-brand-950">
+            Odontostetic <span class="text-brand-600">by Danny Paredes</span>
+          </h1>
+          <p class="text-sm sm:text-base text-slate-600 max-w-lg leading-relaxed">
+            Diseño digital de sonrisa, carillas mínimamente invasivas, blanqueamiento y cuidado integral en 4 sedes de Quito. Visualiza tu nueva sonrisa con nuestra cámara antes de tu cita de diagnóstico.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+            <button
+              type="button"
+              onclick="navigateTo('simulator')"
+              class="w-full sm:w-auto justify-center px-6 py-3.5 rounded-full bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-lg shadow-brand-600/25 transition-all"
+            >
+              Probar Simulador en Cámara
             </button>
+            <button
+              type="button"
+              onclick="navigateTo(currentUser ? 'portal' : 'login')"
+              class="w-full sm:w-auto justify-center px-6 py-3.5 rounded-full bg-white hover:bg-brand-50 text-brand-900 border border-brand-200 font-bold text-sm transition-all"
+            >
+              Acceso Equipo y Pacientes
+            </button>
+          </div>
+        </div>
+        <div class="lg:col-span-6 p-4 sm:p-6 lg:p-8 pt-0 lg:pt-8">
+          <div class="relative rounded-2xl overflow-hidden border-2 border-white shadow-xl aspect-[16/10] bg-brand-100">
+            <img
+              src="https://scontent.fuio13-1.fna.fbcdn.net/v/t39.30808-6/826154518_1679704324165459_1133874161235383610_n.jpg?stp=dst-jpg_tt6&cstp=mx2172x724&ctp=s2172x724&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cc71e4&_nc_ohc=88Q6YHDPVLwQ7kNvwHJdbgq&_nc_oc=AdoExnt2V9KhEiUZUxX-H4EWp_N_ZubY_QxgyGzrO8WjGCYyPxcUX90Up8iuOxwt-tA&_nc_zt=23&_nc_ht=scontent.fuio13-1.fna&_nc_gid=_F8Ndx3RAa9GjoycDav2eA&_nc_ss=70389&oh=00_AQXqzd7FkzVfm07hX5GQ8d1uSqLG5plS4z2h0xMiKYR9VQ&oe=6B2F02FA"
+              alt="Odontostetic by Danny Paredes"
+              class="w-full h-full object-cover object-center"
+            />
+          </div>
+        </div>
+      </div>
 
-            <div class="text-center mb-6">
-                <span class="text-[10px] font-bold uppercase tracking-[0.32em] text-gala-goldDark">
-                    Santo Domingo • Diciembre 2026
-                </span>
-                <h3 class="font-serif text-2xl font-extrabold text-gala-midnight mt-1">
-                    Itinerario Oficial
-                </h3>
-                <p class="font-editorial italic text-base text-slate-600 mt-0.5">
-                    Cronograma de actividades y encuentro navideño
-                </p>
+      <!-- Brand Story & Stats -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div class="lg:col-span-5">
+          <div class="rounded-[2rem] overflow-hidden shadow-xl border border-brand-200 bg-white p-2.5">
+            <img
+              src="https://scontent.fuio13-1.fna.fbcdn.net/v/t39.30808-6/825340731_1679695597499665_8403731109363680448_n.jpg?stp=dst-jpg_tt6&cstp=mx1254x1254&ctp=s1254x1254&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=fw5FH_imSXkQ7kNvwFOqrP7&_nc_oc=AdqJ7EDulkq3VX_EN0Tw5Ib_oLvRMVNweB88xaVKeHW1jV6a4SUHBV139o1zLVw7AL8&_nc_zt=23&_nc_ht=scontent.fuio13-1.fna&_nc_gid=rCJmDJDBzYrDF74mmkk53Q&_nc_ss=70389&oh=00_AQXId1T4FIOl2t4PmJkxl8q1zXx8Xr2k8DNHkFa4LOyZLQ&oe=6B2F0255"
+              alt="Odontostetic Identidad"
+              class="w-full h-auto rounded-[1.5rem] object-cover"
+            />
+          </div>
+        </div>
+        <div class="lg:col-span-7 space-y-6">
+          <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-brand-600">Excelencia Clínica & Estética</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-950 leading-tight">
+            Odontología digital diseñada para la armonía real de tu rostro.
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Combinamos planificación digital, carillas de resina, cerámica y cerómero, y un Portal Clínico 360° para acompañarte desde tu primera simulación en cámara hasta cada control posterior.
+          </p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-2">
+            <div class="bg-white rounded-2xl p-5 border border-brand-100 shadow-sm">
+              <p class="text-2xl font-extrabold text-brand-600">4 Sedes</p>
+              <p class="text-xs font-medium text-slate-500 mt-1">Presencia en Quito</p>
             </div>
-
-            <!-- DÍA 1: VIERNES 11 DE DICIEMBRE -->
-            <div class="mb-6">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gala-midnight text-gala-goldLight text-[10px] font-bold uppercase tracking-[0.24em] mb-4">
-                    <i class="fa-regular fa-calendar"></i>
-                    <span>Viernes 11 de Diciembre</span>
-                </div>
-
-                <div class="relative pl-6 border-l-2 border-gala-gold/50 space-y-5 text-left">
-                    <!-- Hito 1: 12:00 -->
-                    <div class="relative">
-                        <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-gala-gold border-2 border-gala-cream"></span>
-                        <span class="text-xs font-extrabold text-gala-goldDark tracking-wider">12:00</span>
-                        <h4 class="text-sm font-extrabold text-gala-midnight">Arribo a Santo Domingo</h4>
-                        <p class="text-xs text-slate-600 mt-0.5">
-                            Recepción y encuentro de los funcionarios de los distintos centros universitarios.
-                        </p>
-                    </div>
-
-                    <!-- Hito 2: 13:00 -->
-                    <div class="relative">
-                        <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-gala-gold border-2 border-gala-cream"></span>
-                        <div class="flex items-center gap-2">
-                            <span class="text-xs font-extrabold text-gala-goldDark tracking-wider">13:00</span>
-                            <span class="px-2 py-0.5 rounded bg-amber-100 text-gala-goldDark text-[9px] font-bold uppercase tracking-wider">
-                                Vestimenta Informal
-                            </span>
-                        </div>
-                        <h4 class="text-sm font-extrabold text-gala-midnight mt-0.5">Almuerzo de Bienvenida</h4>
-                        <p class="text-xs text-slate-600 mt-0.5">
-                            Almuerzo relajado e informal tal como llegan de viaje, para compartir antes del descanso.
-                        </p>
-                    </div>
-
-                    <!-- Hito 3: Tarde -->
-                    <div class="relative">
-                        <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-gala-gold border-2 border-gala-cream"></span>
-                        <span class="text-xs font-extrabold text-gala-goldDark tracking-wider">Tarde</span>
-                        <h4 class="text-sm font-extrabold text-gala-midnight">Registro en el Hotel</h4>
-                        <p class="text-xs text-slate-600 mt-0.5">
-                            Check-in, asignación de habitaciones y tiempo libre para prepararse para la gala.
-                        </p>
-                    </div>
-
-                    <!-- Hito 4: 20:00 -->
-                    <div class="relative rounded-2xl bg-gala-midnight text-white p-4 border border-gala-gold shadow-md">
-                        <span class="absolute -left-[31px] top-4 w-3.5 h-3.5 rounded-full bg-gala-midnight border-2 border-gala-goldLight"></span>
-                        <div class="flex items-center gap-2">
-                            <span class="text-xs font-extrabold text-gala-goldLight tracking-wider">20:00</span>
-                            <span class="px-2 py-0.5 rounded bg-gala-goldLight/20 text-gala-goldLight text-[9px] font-bold uppercase tracking-wider">
-                                Vestimenta Tipo Cóctel
-                            </span>
-                        </div>
-                        <h4 class="font-serif text-base font-bold text-gala-goldLight mt-1">
-                            Cena Navideña & Amigo Secreto
-                        </h4>
-                        <p class="text-xs text-amber-100/85 mt-1">
-                            Brindis institucional, cena especial de Navidad e intercambio oficial de amigo secreto (<strong class="text-gala-goldLight">código de vestimenta: tipo cóctel</strong>).
-                        </p>
-                    </div>
-                </div>
+            <div class="bg-white rounded-2xl p-5 border border-brand-100 shadow-sm">
+              <p class="text-2xl font-extrabold text-brand-600">4.9 / 5</p>
+              <p class="text-xs font-medium text-slate-500 mt-1">Satisfacción real</p>
             </div>
+            <div class="bg-white rounded-2xl p-5 border border-brand-100 shadow-sm">
+              <p class="text-2xl font-extrabold text-brand-600">360°</p>
+              <p class="text-xs font-medium text-slate-500 mt-1">Seguimiento digital</p>
+            </div>
+          </div>
+        </div>
+      </div>
 
-            <!-- DÍA 2: SÁBADO 12 DE DICIEMBRE -->
+      <!-- 4 Steps -->
+      <div class="space-y-8">
+        <div class="text-center max-w-2xl mx-auto">
+          <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-brand-600">Proceso Digital</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-950 mt-1">Tu diseño de sonrisa en 4 pasos</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="bg-white rounded-3xl p-6 border border-brand-100 shadow-sm space-y-3">
+            <span class="inline-block px-3 py-1 rounded-full bg-brand-600 text-white text-[11px] font-bold">Paso 01</span>
+            <h3 class="text-lg font-extrabold text-brand-950">Escáner en cámara</h3>
+            <p class="text-sm text-slate-600">Tómate una foto frontal o usa tu cámara en vivo con nuestra guía facial.</p>
+          </div>
+          <div class="bg-white rounded-3xl p-6 border border-brand-100 shadow-sm space-y-3">
+            <span class="inline-block px-3 py-1 rounded-full bg-brand-600 text-white text-[11px] font-bold">Paso 02</span>
+            <h3 class="text-lg font-extrabold text-brand-950">Simulación previa</h3>
+            <p class="text-sm text-slate-600">Explora tonos (B1, BL1, A1, BL2) y compara tu antes y después al instante.</p>
+          </div>
+          <div class="bg-white rounded-3xl p-6 border border-brand-100 shadow-sm space-y-3">
+            <span class="inline-block px-3 py-1 rounded-full bg-brand-600 text-white text-[11px] font-bold">Paso 03</span>
+            <h3 class="text-lg font-extrabold text-brand-950">Diagnóstico en sede</h3>
+            <p class="text-sm text-slate-600">Evaluación presencial de armonía facial, encías y oclusión con el Dr. Danny Paredes.</p>
+          </div>
+          <div class="bg-white rounded-3xl p-6 border border-brand-100 shadow-sm space-y-3">
+            <span class="inline-block px-3 py-1 rounded-full bg-brand-600 text-white text-[11px] font-bold">Paso 04</span>
+            <h3 class="text-lg font-extrabold text-brand-950">Seguimiento 360</h3>
+            <p class="text-sm text-slate-600">Consulta notas clínicas, medicamentos y recordatorios desde tu cuenta.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Treatments (No prices) -->
+      <div class="space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-brand-600">Especialidades y Tratamientos</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-950 mt-1">Atención estética a tu medida</h2>
+          </div>
+          <button type="button" onclick="navigateTo('simulator')" class="text-sm font-bold text-brand-700 hover:text-brand-900">
+            Probar en mi rostro →
+          </button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="rounded-3xl p-7 gradient-brand text-white shadow-xl space-y-4">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-brand-50 text-[11px] font-bold uppercase">Especialidad</span>
+            <h3 class="text-xl font-extrabold">Diseño de Sonrisa</h3>
+            <p class="text-sm text-brand-50/90 leading-relaxed">Planificación digital mínimamente invasiva con carillas de resina, cerámica o cerómero según la armonía de tu rostro.</p>
+            <ul class="space-y-2 text-xs font-medium text-brand-50 pt-2">
+              <li>✓ Simulación previa en cámara</li>
+              <li>✓ Carillas de resina, cerámica o cerómero</li>
+              <li>✓ Enfoque mínimamente invasivo</li>
+            </ul>
+          </div>
+          <div class="rounded-3xl p-7 bg-white border border-brand-200 shadow-sm space-y-4">
+            <span class="inline-block px-3 py-1 rounded-full bg-brand-100 text-brand-800 text-[11px] font-bold uppercase">En clínica y casa</span>
+            <h3 class="text-xl font-extrabold text-brand-950">Blanqueamiento Dental</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Recupera la luminosidad natural de tu sonrisa con sesiones seguras en consultorio o kits remotos supervisados.</p>
+            <ul class="space-y-2 text-xs font-medium text-slate-700 pt-2">
+              <li>✓ Blanqueamiento en clínica</li>
+              <li>✓ Kits para casa / remoto</li>
+              <li>✓ Protección de esmalte</li>
+            </ul>
+          </div>
+          <div class="rounded-3xl p-7 bg-white border border-brand-200 shadow-sm space-y-4">
+            <span class="inline-block px-3 py-1 rounded-full bg-brand-100 text-brand-800 text-[11px] font-bold uppercase">Cuidado integral</span>
+            <h3 class="text-xl font-extrabold text-brand-950">Odontología General</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Diagnóstico completo y tratamientos funcionales para mantener tu sonrisa sana y alineada a largo plazo.</p>
+            <ul class="space-y-2 text-xs font-medium text-slate-700 pt-2">
+              <li>✓ Profilaxis y limpiezas</li>
+              <li>✓ Ortodoncia / brackets</li>
+              <li>✓ Gingivoplastia y prótesis</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quito Locations -->
+      <div class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-brand-600">Nuestras Sedes en Quito</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-950 mt-1">Cerca de ti en toda la ciudad</h2>
+          </div>
+          <p class="text-xs font-semibold text-brand-700">Instagram: @dr.dannyparedes · @odontostetic_95</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl p-5 border border-brand-200 shadow-sm flex flex-col justify-between space-y-4">
             <div>
-                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-100 text-gala-goldDark text-[10px] font-bold uppercase tracking-[0.24em] mb-4">
-                    <i class="fa-regular fa-sun"></i>
-                    <span>Sábado 12 de Diciembre</span>
-                </div>
-
-                <div class="relative pl-6 border-l-2 border-gala-gold/50 space-y-5 text-left">
-                    <!-- Hito Sábado 1: 09:00 -->
-                    <div class="relative">
-                        <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-gala-gold border-2 border-gala-cream"></span>
-                        <span class="text-xs font-extrabold text-gala-goldDark tracking-wider">09:00</span>
-                        <h4 class="text-sm font-extrabold text-gala-midnight">Desayuno Tipo Buffet</h4>
-                        <p class="text-xs text-slate-600 mt-0.5">
-                            Desayuno buffet incluido para todos los funcionarios hospedados en el hotel.
-                        </p>
-                    </div>
-
-                    <!-- Hito Sábado 2: Hasta las 12:00 -->
-                    <div class="relative">
-                        <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-gala-midnight border-2 border-gala-gold"></span>
-                        <div class="flex items-center gap-2">
-                            <span class="text-xs font-extrabold text-gala-goldDark tracking-wider">Hasta las 12:00</span>
-                            <span class="px-2 py-0.5 rounded bg-sky-100 text-gala-midnight text-[9px] font-bold uppercase tracking-wider">
-                                Check-out Flexible
-                            </span>
-                        </div>
-                        <h4 class="text-sm font-extrabold text-gala-midnight mt-0.5">Salida del Hotel & Uso de Instalaciones</h4>
-                        <p class="text-xs text-slate-600 mt-0.5">
-                            La salida del hotel es <strong>hasta las 12:00</strong>; cada participante decide el momento en que desea retornar. Durante la mañana pueden disfrutar libremente de la <strong>piscina, sauna y todas las instalaciones</strong> del hotel.
-                        </p>
-                    </div>
-                </div>
+              <p class="font-bold text-sm text-brand-950">Centro Norte (Matriz)</p>
+              <p class="text-xs text-slate-600 mt-1">Av. 6 de Diciembre y Tomás de Berlanga, Quito</p>
             </div>
-
+            <a href="https://wa.me/593995096284" target="_blank" rel="noreferrer" class="text-xs font-bold text-brand-600 hover:underline">WhatsApp: 099 509 6284</a>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-brand-200 shadow-sm flex flex-col justify-between space-y-4">
+            <div>
+              <p class="font-bold text-sm text-brand-950">Norte · Carapungo</p>
+              <p class="text-xs text-slate-600 mt-1">Plaza Aya, Carapungo, Quito</p>
+            </div>
+            <a href="https://wa.me/593980762463" target="_blank" rel="noreferrer" class="text-xs font-bold text-brand-600 hover:underline">WhatsApp: 098 076 2463</a>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-brand-200 shadow-sm flex flex-col justify-between space-y-4">
+            <div>
+              <p class="font-bold text-sm text-brand-950">Sur · El Recreo</p>
+              <p class="text-xs text-slate-600 mt-1">Centro Comercial El Recreo, Quito</p>
+            </div>
+            <a href="https://wa.me/593995096284" target="_blank" rel="noreferrer" class="text-xs font-bold text-brand-600 hover:underline">WhatsApp: 099 509 6284</a>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-brand-200 shadow-sm flex flex-col justify-between space-y-4">
+            <div>
+              <p class="font-bold text-sm text-brand-950">Cumbayá</p>
+              <p class="text-xs text-slate-600 mt-1">Entrada al Parque de Cumbayá, Quito</p>
+            </div>
+            <a href="https://wa.me/593995096284" target="_blank" rel="noreferrer" class="text-xs font-bold text-brand-600 hover:underline">WhatsApp: 099 509 6284</a>
+          </div>
         </div>
-    </div>
+      </div>
 
-    <!-- =========================================================
-         MODAL PANEL ORGANIZADOR (CÓDIGOS DE FUNCIONARIOS)
-         ========================================================= -->
-    <div id="admin-modal" class="modal-backdrop fixed inset-0 z-50 bg-gala-obsidian/85 backdrop-blur-md flex items-center justify-center p-4" onclick="cerrarModalOrganizador()">
-        <div class="modal-card relative w-full max-w-2xl rounded-3xl bg-gala-cream border-2 border-gala-gold p-5 sm:p-7 shadow-2xl text-gala-ink max-h-[88vh] flex flex-col" onclick="event.stopPropagation()">
+      <!-- Testimonials -->
+      <div class="space-y-6">
+        <div class="text-center max-w-xl mx-auto">
+          <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-brand-600">Experiencias Reales</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-950 mt-1">Lo que dicen nuestros pacientes</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-white rounded-3xl p-6 border border-brand-100 shadow-sm space-y-3">
+            <p class="text-brand-600 text-sm">★★★★★</p>
+            <p class="text-sm text-slate-600 italic">“Ver la simulación en mi celular me dio toda la confianza para dar el paso. El resultado quedó súper natural.”</p>
+            <p class="text-xs font-bold text-brand-950">Valeria C. · Cumbayá</p>
+          </div>
+          <div class="bg-white rounded-3xl p-6 border border-brand-100 shadow-sm space-y-3">
+            <p class="text-brand-600 text-sm">★★★★★</p>
+            <p class="text-sm text-slate-600 italic">“El portal donde veo mis citas y medicamentos hace que todo sea ordenado y sin olvidos.”</p>
+            <p class="text-xs font-bold text-brand-950">Jorge M. · Centro Norte</p>
+          </div>
+          <div class="bg-white rounded-3xl p-6 border border-brand-100 shadow-sm space-y-3">
+            <p class="text-brand-600 text-sm">★★★★★</p>
+            <p class="text-sm text-slate-600 italic">“Atención de primer nivel en Quito. Me explicaron cada detalle antes de empezar mi diseño de sonrisa.”</p>
+            <p class="text-xs font-bold text-brand-950">Andrea P. · Carapungo</p>
+          </div>
+        </div>
+      </div>
 
-            <button onclick="cerrarModalOrganizador()" aria-label="Cerrar" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-gala-midnight/10 hover:bg-gala-midnight/20 flex items-center justify-center text-gala-midnight transition cursor-pointer">
-                <i class="fa-solid fa-xmark"></i>
+      <!-- FAQ -->
+      <div class="max-w-3xl mx-auto space-y-6">
+        <h2 class="text-3xl font-extrabold text-brand-950 text-center">Preguntas frecuentes</h2>
+        <div id="faq-container" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: SIMULATOR ==================== -->
+    <section id="view-simulator" class="hidden-view space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-3xl font-extrabold text-brand-950">Simulador de Sonrisa IA</h2>
+          <p class="text-sm text-slate-600 mt-1">Usa tu cámara en vivo o sube una fotografía frontal para visualizar tu nuevo diseño.</p>
+        </div>
+        <button type="button" onclick="resetSimulator()" class="w-fit px-4 py-2 rounded-xl bg-white border border-brand-200 hover:bg-brand-50 text-xs font-bold text-brand-900">
+          Reiniciar
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="relative aspect-[4/3] w-full rounded-[2rem] bg-brand-950 overflow-hidden shadow-2xl border border-brand-800 flex items-center justify-center">
+            <video id="sim-video" autoplay playsinline muted class="hidden w-full h-full object-cover"></video>
+            <div id="sim-guide" class="hidden pointer-events-none absolute inset-0 flex items-center justify-center">
+              <div class="w-56 h-72 rounded-full border-2 border-dashed border-brand-200/80"></div>
+            </div>
+            <button id="btn-capture" type="button" onclick="capturePhoto()" class="hidden absolute bottom-5 left-1/2 -translate-x-1/2 px-6 py-3 rounded-full bg-brand-500 hover:bg-brand-400 text-white font-bold text-sm shadow-xl">
+              Capturar sonrisa
             </button>
 
-            <div class="text-center mb-4 shrink-0">
-                <span class="text-[10px] font-bold uppercase tracking-[0.3em] text-gala-goldDark">
-                    Coordinación Navidad UTPL • 14 Participantes
-                </span>
-                <h3 class="font-serif text-lg sm:text-xl font-bold text-gala-midnight mt-1">
-                    Códigos Numéricos — Amigo Secreto
-                </h3>
+            <div id="sim-placeholder" class="text-center p-8 space-y-4">
+              <p class="text-white font-bold text-lg">Activa tu cámara o sube una foto frontal</p>
+              <p class="text-brand-200 text-xs max-w-sm mx-auto">Sonríe mostrando tus dientes con buena iluminación frontal para una mejor simulación.</p>
+              <div id="camera-error" class="hidden text-amber-200 text-xs font-semibold bg-amber-500/20 border border-amber-400/30 px-3 py-2 rounded-xl"></div>
+              <div class="flex flex-wrap justify-center gap-3 pt-2">
+                <button type="button" onclick="startCamera()" class="px-5 py-3 rounded-full bg-brand-500 hover:bg-brand-400 text-white font-bold text-sm">
+                  Abrir Cámara
+                </button>
+                <button type="button" onclick="document.getElementById('file-input').click()" class="px-5 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-sm">
+                  Subir Foto
+                </button>
+                <input id="file-input" type="file" accept="image/*" class="hidden" onchange="handleFileUpload(event)" />
+              </div>
             </div>
 
-            <!-- Paso 1: Clave de Coordinación (Sin pistas visibles) -->
-            <div id="admin-login" class="py-4 text-center max-w-sm mx-auto w-full">
-                <p class="text-xs text-slate-600 mb-3">
-                    Ingresa la clave de coordinación para consultar y distribuir los códigos individuales:
-                </p>
-                <div class="flex gap-2">
-                    <input
-                        id="input-admin-pass"
-                        type="password"
-                        placeholder="Clave de acceso"
-                        onkeydown="if(event.key==='Enter') verificarAdmin()"
-                        class="flex-1 px-4 py-2.5 rounded-xl bg-white border border-gala-gold/50 text-sm font-semibold text-gala-midnight focus:outline-none focus:border-gala-midnight"
-                    >
-                    <button onclick="verificarAdmin()" class="px-5 py-2.5 rounded-xl bg-gala-midnight text-gala-goldLight font-bold text-xs uppercase tracking-wider cursor-pointer">
-                        Entrar
-                    </button>
-                </div>
-                <p id="error-admin" class="hidden text-xs font-semibold text-red-600 mt-2">
-                    Clave incorrecta.
-                </p>
+            <img id="sim-captured" class="hidden w-full h-full object-cover" alt="Foto capturada" />
+
+            <div id="sim-compare-wrap" class="hidden relative w-full h-full select-none">
+              <img id="sim-before" class="absolute inset-0 w-full h-full object-cover" alt="Antes" />
+              <div id="sim-after-clip" class="absolute inset-0 overflow-hidden" style="clip-path: inset(0 50% 0 0);">
+                <img id="sim-after" class="absolute inset-0 w-full h-full object-cover" alt="Después" />
+              </div>
+              <div id="sim-divider" class="absolute top-0 bottom-0 w-0.5 bg-brand-200 shadow-lg" style="left: 50%;"></div>
+              <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-brand-600 text-white text-[11px] font-bold" id="sim-badge-after">Después</span>
+              <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-brand-950/80 text-white text-[11px] font-bold">Antes</span>
             </div>
+          </div>
 
-            <!-- Paso 2: Listado de Códigos -->
-            <div id="admin-panel" class="hidden flex-1 flex flex-col min-h-0">
-                <div class="flex flex-col sm:flex-row items-center justify-between gap-2 mb-3 shrink-0">
-                    <input
-                        id="buscador-funcionarios"
-                        type="text"
-                        oninput="renderizarTablaCodigos()"
-                        placeholder="Buscar funcionario o código..."
-                        class="w-full sm:w-64 px-3.5 py-2 rounded-xl bg-white border border-gala-gold/40 text-xs font-medium text-gala-midnight focus:outline-none"
-                    >
-                    <button onclick="copiarTodosLosCodigos()" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-gala-midnight text-gala-goldLight font-bold text-[10px] uppercase tracking-wider transition cursor-pointer">
-                        <i class="fa-regular fa-copy mr-1"></i> Copiar Todos los Códigos
-                    </button>
-                </div>
-
-                <div class="overflow-y-auto rounded-2xl border border-gala-gold/35 bg-white divide-y divide-slate-100 flex-1" id="lista-codigos-body">
-                    <!-- Generado dinámicamente -->
-                </div>
-            </div>
-
+          <div id="sim-slider-bar" class="hidden bg-white rounded-2xl p-4 border border-brand-200 items-center gap-4">
+            <span class="text-xs font-bold text-brand-900 shrink-0">Comparar antes / después</span>
+            <input type="range" min="0" max="100" value="50" oninput="updateCompare(this.value)" class="w-full accent-brand-600" />
+          </div>
         </div>
-    </div>
 
-    <!-- =========================================================
-         MODAL SELECTOR UNIVERSAL DE CALENDARIO
-         ========================================================= -->
-    <div id="calendar-modal" class="modal-backdrop fixed inset-0 z-50 bg-gala-obsidian/85 backdrop-blur-md flex items-center justify-center p-4" onclick="cerrarModalCalendario()">
-        <div class="modal-card relative w-full max-w-md rounded-3xl bg-gala-cream border-2 border-gala-gold p-6 sm:p-8 shadow-2xl text-gala-ink" onclick="event.stopPropagation()">
-            
-            <button onclick="cerrarModalCalendario()" aria-label="Cerrar" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-gala-midnight/10 hover:bg-gala-midnight/20 flex items-center justify-center text-gala-midnight transition cursor-pointer">
-                <i class="fa-solid fa-xmark"></i>
+        <div class="lg:col-span-5 space-y-6">
+          <div class="bg-white rounded-[2rem] p-6 border border-brand-200 shadow-sm space-y-5">
+            <h3 class="font-extrabold text-lg text-brand-950">1. Elige tu estilo de sonrisa</h3>
+            <div id="preset-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+            <div class="space-y-2 pt-2">
+              <div class="flex justify-between text-xs font-bold">
+                <span class="text-slate-700">Intensidad de luminosidad</span>
+                <span id="whiteness-label" class="text-brand-600">65%</span>
+              </div>
+              <input id="whiteness-range" type="range" min="20" max="100" value="65" oninput="document.getElementById('whiteness-label').innerText = this.value + '%'" class="w-full accent-brand-600" />
+            </div>
+
+            <button id="btn-simulate" type="button" onclick="runSimulation()" disabled class="w-full py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 disabled:bg-slate-200 disabled:text-slate-400 text-white font-extrabold text-sm shadow-lg shadow-brand-600/20">
+              Generar Simulación
             </button>
+          </div>
 
-            <div class="text-center mb-6">
-                <span class="text-[10px] font-bold uppercase tracking-[0.3em] text-gala-goldDark">
-                    Viernes 11 de Diciembre • Santo Domingo
-                </span>
-                <h3 class="font-serif text-xl sm:text-2xl font-bold text-gala-midnight mt-1.5">
-                    Guardar en Calendario
-                </h3>
-            </div>
-
-            <div class="space-y-3">
-                <a id="link-google-cal" href="#" target="_blank" rel="noopener noreferrer" onclick="mostrarAviso('Abriendo Google Calendar...')" class="flex items-center justify-between p-4 rounded-2xl bg-white hover:bg-amber-50/60 border border-gala-gold/35 shadow-sm transition">
-                    <div class="flex items-center gap-3.5">
-                        <div class="w-10 h-10 rounded-xl bg-gala-midnight text-gala-goldLight flex items-center justify-center text-lg">
-                            <i class="fa-brands fa-google"></i>
-                        </div>
-                        <div class="text-left">
-                            <div class="text-sm font-bold text-gala-midnight">Google Calendar</div>
-                            <div class="text-[11px] text-slate-500">Android y cuenta Google</div>
-                        </div>
-                    </div>
-                    <i class="fa-solid fa-arrow-up-right-from-square text-xs text-gala-gold"></i>
-                </a>
-
-                <button onclick="descargarICS('Apple Calendar')" class="w-full flex items-center justify-between p-4 rounded-2xl bg-white hover:bg-amber-50/60 border border-gala-gold/35 shadow-sm transition cursor-pointer">
-                    <div class="flex items-center gap-3.5">
-                        <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center text-xl">
-                            <i class="fa-brands fa-apple"></i>
-                        </div>
-                        <div class="text-left">
-                            <div class="text-sm font-bold text-gala-midnight">Apple Calendar</div>
-                            <div class="text-[11px] text-slate-500">iPhone, iPad y Mac</div>
-                        </div>
-                    </div>
-                    <i class="fa-solid fa-download text-xs text-gala-gold"></i>
-                </button>
-
-                <a id="link-outlook-web" href="#" target="_blank" rel="noopener noreferrer" onclick="mostrarAviso('Abriendo Outlook...')" class="flex items-center justify-between p-4 rounded-2xl bg-white hover:bg-amber-50/60 border border-gala-gold/35 shadow-sm transition">
-                    <div class="flex items-center gap-3.5">
-                        <div class="w-10 h-10 rounded-xl bg-sky-700 text-white flex items-center justify-center text-lg">
-                            <i class="fa-solid fa-envelope"></i>
-                        </div>
-                        <div class="text-left">
-                            <div class="text-sm font-bold text-gala-midnight">Outlook / Microsoft 365</div>
-                            <div class="text-[11px] text-slate-500">Calendario de correo</div>
-                        </div>
-                    </div>
-                    <i class="fa-solid fa-arrow-up-right-from-square text-xs text-gala-gold"></i>
-                </a>
-
-                <button onclick="descargarICS('Calendario de Escritorio')" class="w-full flex items-center justify-between p-4 rounded-2xl bg-white hover:bg-amber-50/60 border border-gala-gold/35 shadow-sm transition cursor-pointer">
-                    <div class="flex items-center gap-3.5">
-                        <div class="w-10 h-10 rounded-xl bg-gala-goldLight text-gala-midnight flex items-center justify-center text-lg">
-                            <i class="fa-solid fa-calendar-day"></i>
-                        </div>
-                        <div class="text-left">
-                            <div class="text-sm font-bold text-gala-midnight">Archivo de Calendario (.ics)</div>
-                            <div class="text-[11px] text-slate-500">Outlook escritorio y otras apps</div>
-                        </div>
-                    </div>
-                    <i class="fa-solid fa-download text-xs text-gala-gold"></i>
-                </button>
-            </div>
+          <form onsubmit="submitLead(event)" class="gradient-brand text-white rounded-[2rem] p-6 space-y-4 shadow-xl">
+            <h3 class="font-extrabold text-base">2. Envía tu simulación a la clínica</h3>
+            <p class="text-xs text-brand-100">Un especialista revisará tu caso y te contactará para agendar tu valoración.</p>
+            <input id="lead-name" type="text" required placeholder="Tu nombre completo" class="w-full px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-sm placeholder:text-brand-100 outline-none" />
+            <input id="lead-phone" type="tel" required placeholder="WhatsApp / Teléfono" class="w-full px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-sm placeholder:text-brand-100 outline-none" />
+            <button type="submit" class="w-full py-3 rounded-xl bg-white hover:bg-brand-50 text-brand-900 font-extrabold text-sm">
+              Solicitar valoración gratuita
+            </button>
+          </form>
         </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: LOGIN ==================== -->
+    <section id="view-login" class="hidden-view max-w-md mx-auto py-8">
+      <div class="bg-white rounded-[2rem] p-8 sm:p-10 shadow-xl border border-brand-200 space-y-6">
+        <div class="text-center space-y-2">
+          <div class="w-14 h-14 mx-auto rounded-2xl gradient-brand text-white flex items-center justify-center font-extrabold text-xl shadow-lg">
+            O
+          </div>
+          <h2 class="text-2xl font-extrabold text-brand-950">Portal Odontostetic 360</h2>
+          <p class="text-sm text-slate-600">
+            Ingresa con tu <strong>correo interno</strong> y contraseña. El sistema detecta automáticamente si eres Doctor, Secretaría o Paciente.
+          </p>
+        </div>
+
+        <div id="login-error" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold"></div>
+
+        <form onsubmit="handleLogin(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Correo interno o registrado</label>
+            <input id="login-email" type="email" required placeholder="nombre@odontostetic.ec" class="w-full px-4 py-3 rounded-xl border border-brand-200 focus:border-brand-600 outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Contraseña</label>
+            <input id="login-pass" type="password" required placeholder="Ingresa tu contraseña" class="w-full px-4 py-3 rounded-xl border border-brand-200 focus:border-brand-600 outline-none text-sm" />
+          </div>
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-lg shadow-brand-600/20">
+            Entrar al Portal
+          </button>
+        </form>
+
+        <div class="pt-4 border-t border-brand-100 space-y-2">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 text-center">Accesos de prueba (clic para autocompletar)</p>
+          <div id="test-users-list" class="space-y-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: PORTAL ==================== -->
+    <section id="view-portal" class="hidden-view space-y-6">
+      <div class="gradient-brand text-white rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
+        <div>
+          <span id="portal-role" class="inline-block px-3 py-1 rounded-full bg-white/15 text-brand-50 text-[11px] font-bold uppercase mb-2"></span>
+          <h2 id="portal-name" class="text-2xl sm:text-3xl font-extrabold"></h2>
+          <p id="portal-email" class="text-xs text-brand-100 mt-1"></p>
+        </div>
+        <button type="button" onclick="logout()" class="w-fit px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-sm font-semibold">
+          Cerrar Sesión
+        </button>
+      </div>
+
+      <div id="daily-banner" class="hidden bg-white rounded-2xl p-5 border border-brand-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <p id="daily-banner-title" class="text-xs font-extrabold uppercase tracking-wider text-brand-700"></p>
+          <p id="daily-banner-text" class="text-sm text-slate-700 mt-0.5"></p>
+        </div>
+        <button type="button" onclick="document.getElementById('daily-banner').classList.add('hidden')" class="text-xs font-semibold text-slate-500 hover:text-brand-900">
+          Ocultar aviso
+        </button>
+      </div>
+
+      <!-- Create New User / Full Personal File (Doctor & Secretary) -->
+      <div id="create-user-panel" class="hidden bg-white rounded-3xl p-6 border border-brand-200 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-extrabold text-lg text-brand-950">Crear Usuario / Ficha Personal</h3>
+            <p class="text-xs text-slate-500">Registra un paciente, doctor o personal de secretaría. Se generará su correo interno <strong>@odontostetic.ec</strong> y podrá iniciar sesión al instante.</p>
+          </div>
+          <button type="button" onclick="document.getElementById('create-user-form').classList.toggle('hidden')" class="px-4 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-800 border border-brand-200 text-xs font-bold">
+            Mostrar / Ocultar Formulario
+          </button>
+        </div>
+        <form id="create-user-form" onsubmit="createUserAccount(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-brand-100">
+          <input id="nu-name" type="text" required placeholder="Nombre completo" oninput="previewInternalEmail()" class="px-3 py-2.5 rounded-xl border border-brand-200 text-xs outline-none focus:border-brand-600" />
+          <input id="nu-id" type="text" required placeholder="Cédula / ID" class="px-3 py-2.5 rounded-xl border border-brand-200 text-xs outline-none focus:border-brand-600" />
+          <input id="nu-phone" type="tel" required placeholder="WhatsApp / Teléfono" class="px-3 py-2.5 rounded-xl border border-brand-200 text-xs outline-none focus:border-brand-600" />
+          <select id="nu-role" class="px-3 py-2.5 rounded-xl border border-brand-200 text-xs outline-none bg-white font-semibold">
+            <option value="patient">Paciente</option>
+            <option value="doctor">Doctor</option>
+            <option value="secretary">Secretaría</option>
+          </select>
+          <input id="nu-dob" type="date" class="px-3 py-2.5 rounded-xl border border-brand-200 text-xs outline-none focus:border-brand-600" />
+          <select id="nu-loc" class="px-3 py-2.5 rounded-xl border border-brand-200 text-xs outline-none bg-white">
+            <option>Centro Norte (Matriz)</option>
+            <option>Norte · Carapungo</option>
+            <option>Sur · El Recreo</option>
+            <option>Cumbayá</option>
+          </select>
+          <input id="nu-allergies" type="text" placeholder="Alergias / Observaciones" class="px-3 py-2.5 rounded-xl border border-brand-200 text-xs outline-none focus:border-brand-600" />
+          <input id="nu-pass" type="text" required placeholder="Contraseña inicial (ej. Clave2026!)" value="Odonto2026!" class="px-3 py-2.5 rounded-xl border border-brand-200 text-xs outline-none focus:border-brand-600" />
+          <div class="sm:col-span-2 lg:col-span-3 flex items-center gap-2 px-3 py-2 rounded-xl bg-brand-50 border border-brand-100 text-xs">
+            <span class="text-slate-500 font-medium">Correo interno asignado:</span>
+            <span id="nu-email-preview" class="font-mono font-bold text-brand-700">nombre@odontostetic.ec</span>
+          </div>
+          <button type="submit" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs shadow-sm">
+            Crear Ficha y Usuario
+          </button>
+        </form>
+      </div>
+
+      <!-- Shared Agenda -->
+      <div id="agenda-panel" class="hidden bg-white rounded-3xl p-6 border border-brand-200 shadow-sm space-y-5">
+        <div>
+          <h3 class="font-extrabold text-lg text-brand-950">Agenda del Día y Recordatorios</h3>
+          <p class="text-xs text-slate-500">Las citas que registra secretaría se reflejan al instante para el Dr. Danny Paredes.</p>
+        </div>
+        <div id="agenda-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+        <form onsubmit="addAgendaItem(event)" class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 pt-2 border-t border-brand-100">
+          <input id="ag-name" type="text" required placeholder="Nombre del paciente" class="px-3 py-2 rounded-xl border border-brand-200 text-xs outline-none" />
+          <input id="ag-time" type="time" required class="px-3 py-2 rounded-xl border border-brand-200 text-xs outline-none" />
+          <select id="ag-loc" class="px-3 py-2 rounded-xl border border-brand-200 text-xs outline-none bg-white">
+            <option>Centro Norte (Matriz)</option>
+            <option>Norte · Carapungo</option>
+            <option>Sur · El Recreo</option>
+            <option>Cumbayá</option>
+          </select>
+          <input id="ag-service" type="text" placeholder="Motivo / tratamiento" class="px-3 py-2 rounded-xl border border-brand-200 text-xs outline-none" />
+          <button type="submit" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs">Agendar cita</button>
+        </form>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div id="patients-sidebar" class="lg:col-span-4 bg-white rounded-3xl p-5 border border-brand-200 shadow-sm space-y-3 h-fit">
+          <h3 class="font-extrabold text-sm text-brand-950">Pacientes Registrados</h3>
+          <div id="patients-list" class="space-y-2 max-h-72 overflow-y-auto"></div>
+        </div>
+        <div id="patient-detail-col" class="lg:col-span-8 bg-white rounded-3xl p-6 border border-brand-200 shadow-sm space-y-6">
+          <div id="patient-detail-content"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-brand-950 text-brand-100 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="space-y-3">
+        <h3 class="text-white font-extrabold text-lg">Odontostetic by Danny Paredes</h3>
+        <p class="text-xs text-brand-200/80 leading-relaxed">Práctica de odontología estética y general en Quito, Ecuador, liderada por el Dr. Danny Paredes.</p>
+        <p class="text-xs text-brand-200">Instagram: @dr.dannyparedes · @odontostetic_95</p>
+      </div>
+      <div class="space-y-1.5 text-xs text-brand-200/90">
+        <p class="text-white font-bold mb-2">Sedes en Quito</p>
+        <p>Matriz: Av. 6 de Diciembre y Tomás de Berlanga</p>
+        <p>Norte: Carapungo – Plaza Aya (WA: 098 076 2463)</p>
+        <p>Sur: Centro Comercial El Recreo</p>
+        <p>Cumbayá: Entrada al Parque de Cumbayá</p>
+        <p class="pt-1 font-semibold text-white">WhatsApp Principal: 099 509 6284</p>
+      </div>
+      <div class="space-y-2 text-xs text-brand-200/80">
+        <p class="text-white font-bold">Aviso clínico</p>
+        <p class="leading-relaxed">Las simulaciones en cámara son una referencia estética preliminar y no reemplazan el diagnóstico odontológico presencial.</p>
+      </div>
     </div>
+  </footer>
 
-    <!-- Aviso Toast -->
-    <div id="toast-msg" class="toast-msg fixed bottom-6 left-1/2 z-50 bg-gala-midnight text-white px-6 py-3.5 rounded-2xl shadow-2xl border border-gala-goldLight flex items-center gap-3 max-w-[92vw]">
-        <i class="fa-solid fa-circle-check text-gala-goldLight text-lg"></i>
-        <span id="toast-text" class="text-xs sm:text-sm font-semibold">Listo</span>
-    </div>
+  <!-- Floating WhatsApp Button -->
+  <a
+    href="https://wa.me/593995096284?text=Hola%20Odontostetic%20by%20Danny%20Paredes,%20quiero%20agendar%20mi%20cita."
+    target="_blank"
+    rel="noreferrer"
+    class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 px-4 py-3 rounded-full gradient-brand text-white font-bold text-xs shadow-xl hover:scale-105 transition-transform"
+  >
+    WhatsApp 099 509 6284
+  </a>
 
-    <script>
-        // =========================================================
-        // 0. SORTEO OFICIAL CON MISMO ORDEN Y NUEVOS CÓDIGOS NUMÉRICOS
-        // =========================================================
-        const URL_OFICIAL_PAGINA = "https://agency-tf.github.io/navidad/";
+  <script>
+    // Configuración segura para GitHub Pages + Supabase (sin API Key de Google expuesta)
+    const SUPABASE_URL = 'https://TU_PROYECTO.supabase.co'; // <-- Reemplaza con tu Project URL de Supabase
+    const SUPABASE_KEY = 'sb_publishable_OhWibOAEI2pu-audP7SqEQ_XSviwaKv';
+    const SUPABASE_FUNCTION_URL = `${SUPABASE_URL}/functions/v1/simulate-smile`;
 
-        const SORTEO_OFICIAL = [
-            { codigo: "7394", dador: "OREJUELA INTRIAGO NANCY GISELA", receptor: "GAONA SANCHEZ JULIANA" },
-            { codigo: "2815", dador: "ARRIAGA MUÑOZ LENNY NORAIDA", receptor: "MOREIRA ESCALANTE EFRÉN ARTURO" },
-            { codigo: "6409", dador: "MOREIRA ESCALANTE EFRÉN ARTURO", receptor: "ROJAS DELGADO KARINA CECIBEL" },
-            { codigo: "9152", dador: "FEIJOO MOREIRA TITO ELIECER", receptor: "VERA VALDEZ SANTOS NESTOR" },
-            { codigo: "3681", dador: "EDYN MEZA CÁRDENAS", receptor: "ANDRADE MORA OSCAR ALEXANDER" },
-            { codigo: "8520", dador: "CASTILLO BERMUDEZ TANIA ELIZABETH", receptor: "ORTONEDA VELASQUEZ MARIA DOLORES" },
-            { codigo: "4937", dador: "ROJAS DELGADO KARINA CECIBEL", receptor: "MEDRANDA VERA GEOVANNY ALEJANDRO" },
-            { codigo: "1746", dador: "ANDRADE MORA OSCAR ALEXANDER", receptor: "SAMBRANO ANDRADE TANNYA MARIBEL" },
-            { codigo: "5293", dador: "SAMBRANO ANDRADE TANNYA MARIBEL", receptor: "CASTILLO BERMUDEZ TANIA ELIZABETH" },
-            { codigo: "9864", dador: "GAONA SANCHEZ JULIANA", receptor: "ALCIVAR ALVAREZ XIMENA MARIBEL" },
-            { codigo: "3178", dador: "MEDRANDA VERA GEOVANNY ALEJANDRO", receptor: "ARRIAGA MUÑOZ LENNY NORAIDA" },
-            { codigo: "6045", dador: "VERA VALDEZ SANTOS NESTOR", receptor: "OREJUELA INTRIAGO NANCY GISELA" },
-            { codigo: "8412", dador: "ALCIVAR ALVAREZ XIMENA MARIBEL", receptor: "EDYN MEZA CÁRDENAS" },
-            { codigo: "2950", dador: "ORTONEDA VELASQUEZ MARIA DOLORES", receptor: "FEIJOO MOREIRA TITO ELIECER" }
-        ];
+    const TEST_USERS = [
+      { email: 'dr.paredes@odontostetic.ec', password: 'Doctor2026!', role: 'doctor', name: 'Dr. Danny Paredes', title: 'Director · Odontología Estética y General' },
+      { email: 'secretaria@odontostetic.ec', password: 'Recepcion2026!', role: 'secretary', name: 'Andrea Morales', title: 'Coordinación de Agenda · 4 Sedes Quito' },
+      { email: 'maria.lopez@odontostetic.ec', password: 'Paciente2026!', role: 'patient', name: 'María Fernanda López', title: 'Paciente Registrada' }
+    ];
 
-        let intervaloRuleta = null;
+    const PRESETS = [
+      { id: 'natural', name: 'Natural Armónico', shade: 'B1', desc: 'Bordes translúcidos y textura realista' },
+      { id: 'hollywood', name: 'Hollywood Brillante', shade: 'BL1', desc: 'Máxima luminosidad y alineación' },
+      { id: 'aclaramiento', name: 'Aclaramiento Pro', shade: 'A1', desc: 'Conserva tu forma, solo más blanco' },
+      { id: 'juvenil', name: 'Estético Juvenil', shade: 'BL2', desc: 'Centrales ligeramente más largos' }
+    ];
 
-        // Revelar Amigo Secreto con simulación de tómbola en vivo
-        function revelarAmigoSecreto() {
-            const input = document.getElementById('input-codigo');
-            const errorEl = document.getElementById('error-codigo');
-            const vistaCodigo = document.getElementById('vista-codigo');
-            const vistaSorteando = document.getElementById('vista-sorteando');
-            const vistaResultado = document.getElementById('vista-resultado');
-            const ruletaNombre = document.getElementById('ruleta-nombre');
+    const FAQS = [
+      { q: '¿La simulación con cámara reemplaza el diagnóstico del Dr. Danny Paredes?', a: 'No. Es una referencia estética preliminar. Todo plan definitivo requiere una cita de diagnóstico presencial en nuestras sedes de Quito.' },
+      { q: '¿En qué sedes atienden en Quito?', a: 'Centro Norte (Matriz: Av. 6 de Diciembre y Tomás de Berlanga), Norte (Carapungo – Plaza Aya), Sur (C.C. El Recreo) y Cumbayá.' },
+      { q: '¿Cómo funciona la agenda compartida?', a: 'Al iniciar sesión, el doctor recibe un aviso automático con los pacientes pendientes del día, horarios y sede.' }
+    ];
 
-            // Limpiar cualquier espacio o carácter no numérico por si acaso
-            const codigoLimpio = input.value.replace(/\D/g, '').trim();
-            const registro = SORTEO_OFICIAL.find(item => item.codigo === codigoLimpio);
+    let agenda = [
+      { id: 'a1', patientName: 'María Fernanda López', time: '09:30', location: 'Centro Norte (Matriz)', service: 'Diseño de Sonrisa · Mock-up', status: 'Confirmada' },
+      { id: 'a2', patientName: 'Carlos Andrés Mendoza', time: '11:00', location: 'Norte · Carapungo', service: 'Blanqueamiento en Clínica', status: 'Pendiente' },
+      { id: 'a3', patientName: 'Valeria Castillo', time: '15:30', location: 'Cumbayá', service: 'Valoración Carillas en Cerámica', status: 'Confirmada' }
+    ];
 
-            if (!registro) {
-                errorEl.classList.remove('hidden');
-                input.focus();
-                return;
-            }
+    let patients = [
+      {
+        id: 'p1', name: 'María Fernanda López', email: 'maria.lopez@odontostetic.ec', phone: '099 412 8831',
+        cedula: '1723456789', dob: '1996-05-14', location: 'Centro Norte (Matriz)', allergies: 'Ninguna',
+        treatment: 'Diseño de Sonrisa (Carillas en Cerámica)', status: 'En tratamiento',
+        notes: [{ date: 'Hoy', text: 'Evaluación facial y escaneo completado. Lista para mock-up.', author: 'Dr. Danny Paredes' }],
+        meds: [{ name: 'Gel Desensibilizante', dose: '1 aplicación nocturna por 7 días' }],
+        reminders: [{ date: 'Hoy · 09:30', text: 'Prueba de Mock-up · Matriz' }]
+      },
+      {
+        id: 'p2', name: 'Carlos Andrés Mendoza', email: 'carlos.mendoza@odontostetic.ec', phone: '098 765 1120',
+        cedula: '1719876543', dob: '1992-09-21', location: 'Norte · Carapungo', allergies: 'Penicilina',
+        treatment: 'Blanqueamiento en Clínica + Kit en Casa', status: 'Prospecto IA',
+        notes: [{ date: 'Ayer', text: 'Envió simulación desde el escáner web.', author: 'Andrea Morales' }],
+        meds: [],
+        reminders: [{ date: 'Hoy · 11:00', text: 'Blanqueamiento · Carapungo' }]
+      }
+    ];
 
-            errorEl.classList.add('hidden');
-            vistaCodigo.classList.add('hidden');
-            vistaResultado.classList.add('hidden');
-            vistaSorteando.classList.remove('hidden');
+    let currentUser = null;
+    let selectedPatientId = 'p1';
+    let selectedPreset = PRESETS[0];
+    let capturedDataUrl = null;
+    let activeStream = null;
+    let toastTimer = null;
 
-            const nombresRuleta = SORTEO_OFICIAL.map(item => item.receptor);
-            let ticks = 0;
-            const maxTicks = 24;
+    function showToast(msg, type = 'success') {
+      const el = document.getElementById('toast');
+      el.className = `fixed top-5 right-5 z-[60] px-4 py-3 rounded-2xl shadow-xl border text-xs font-semibold flex items-center gap-2 ${
+        type === 'error' ? 'bg-rose-50 border-rose-200 text-rose-800' : 'bg-brand-950 border-brand-800 text-white'
+      }`;
+      el.innerText = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
 
-            if (intervaloRuleta) clearInterval(intervaloRuleta);
+    function toggleMenu(open) {
+      document.getElementById('drawer').classList.toggle('hidden', !open);
+      document.getElementById('drawer').classList.toggle('flex', open);
+    }
 
-            intervaloRuleta = setInterval(() => {
-                const aleatorio = nombresRuleta[Math.floor(Math.random() * nombresRuleta.length)];
-                ruletaNombre.textContent = aleatorio;
-                ticks++;
+    function navigateTo(view) {
+      if (view !== 'simulator') stopCamera();
+      ['home', 'simulator', 'login', 'portal'].forEach(v => {
+        document.getElementById('view-' + v).classList.toggle('hidden-view', v !== view);
+      });
+      toggleMenu(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (view === 'portal') renderPortal();
+    }
 
-                if (ticks >= maxTicks) {
-                    clearInterval(intervaloRuleta);
-                    intervaloRuleta = null;
+    function handleDrawerAuthClick() {
+      navigateTo(currentUser ? 'portal' : 'login');
+    }
 
-                    document.getElementById('res-participante').textContent = registro.dador;
-                    document.getElementById('res-amigo-secreto').textContent = registro.receptor;
+    function renderFAQs() {
+      const container = document.getElementById('faq-container');
+      container.innerHTML = FAQS.map((f, i) => `
+        <div class="bg-white rounded-2xl border border-brand-100 overflow-hidden shadow-sm">
+          <button type="button" onclick="toggleFaq(${i})" class="w-full px-6 py-4 text-left flex justify-between items-center font-bold text-sm text-brand-950">
+            <span>${f.q}</span><span class="text-brand-600">+</span>
+          </button>
+          <div id="faq-a-${i}" class="${i === 0 ? '' : 'hidden'} px-6 pb-4 text-sm text-slate-600">${f.a}</div>
+        </div>
+      `).join('');
+    }
+    function toggleFaq(i) {
+      document.getElementById('faq-a-' + i).classList.toggle('hidden');
+    }
 
-                    vistaSorteando.classList.add('hidden');
-                    vistaResultado.classList.remove('hidden');
+    function renderPresets() {
+      document.getElementById('preset-grid').innerHTML = PRESETS.map(p => {
+        const active = p.id === selectedPreset.id;
+        return `
+          <button type="button" onclick="selectPreset('${p.id}')" class="text-left p-3.5 rounded-2xl border transition-all ${
+            active ? 'bg-brand-900 text-white border-brand-900 shadow-md' : 'bg-brand-50/50 hover:bg-brand-50 border-brand-200 text-brand-950'
+          }">
+            <div class="flex justify-between items-center mb-1">
+              <span class="text-xs font-extrabold">${p.name}</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${active ? 'bg-brand-500 text-white' : 'bg-white text-brand-700'}">${p.shade}</span>
+            </div>
+            <p class="text-[11px] ${active ? 'text-brand-100' : 'text-slate-500'}">${p.desc}</p>
+          </button>
+        `;
+      }).join('');
+    }
+    function selectPreset(id) {
+      selectedPreset = PRESETS.find(p => p.id === id) || PRESETS[0];
+      renderPresets();
+    }
 
-                    // Lanzar destellos de confeti dorado
-                    if (typeof confetti === 'function') {
-                        confetti({
-                            particleCount: 55,
-                            spread: 65,
-                            origin: { y: 0.65 },
-                            colors: ['#EDD294', '#C89B42', '#FFFFFF', '#F8E5B4']
-                        });
-                    }
-                }
-            }, 95);
-        }
+    async function startCamera() {
+      const errBox = document.getElementById('camera-error');
+      errBox.classList.add('hidden');
+      try {
+        activeStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
+        const video = document.getElementById('sim-video');
+        video.srcObject = activeStream;
+        video.classList.remove('hidden');
+        document.getElementById('sim-guide').classList.remove('hidden');
+        document.getElementById('btn-capture').classList.remove('hidden');
+        document.getElementById('sim-placeholder').classList.add('hidden');
+      } catch {
+        errBox.innerText = 'No se pudo acceder a la cámara. Usa "Subir Foto".';
+        errBox.classList.remove('hidden');
+      }
+    }
 
-        function abrirSobreInvitacion() {
-            const overlay = document.getElementById('envelope-overlay');
-            if (overlay) {
-                overlay.classList.add('opened');
-            }
-            const inputCodigo = document.getElementById('input-codigo');
-            if (inputCodigo) {
-                inputCodigo.disabled = false;
-                inputCodigo.removeAttribute('tabindex');
-            }
-            if (typeof confetti === 'function') {
-                confetti({
-                    particleCount: 40,
-                    spread: 70,
-                    origin: { y: 0.5 },
-                    colors: ['#EDD294', '#C89B42', '#FFF5D6']
-                });
-            }
-        }
+    function stopCamera() {
+      if (activeStream) {
+        activeStream.getTracks().forEach(t => t.stop());
+        activeStream = null;
+      }
+      document.getElementById('sim-video').classList.add('hidden');
+      document.getElementById('sim-guide').classList.add('hidden');
+      document.getElementById('btn-capture').classList.add('hidden');
+    }
 
-        function ocultarResultado() {
-            if (intervaloRuleta) {
-                clearInterval(intervaloRuleta);
-                intervaloRuleta = null;
-            }
-            document.getElementById('input-codigo').value = '';
-            document.getElementById('vista-resultado').classList.add('hidden');
-            document.getElementById('vista-sorteando').classList.add('hidden');
-            document.getElementById('vista-codigo').classList.remove('hidden');
-        }
+    function capturePhoto() {
+      const video = document.getElementById('sim-video');
+      const canvas = document.createElement('canvas');
+      canvas.width = video.videoWidth || 640;
+      canvas.height = video.videoHeight || 480;
+      canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+      capturedDataUrl = canvas.toDataURL('image/png');
+      stopCamera();
+      showCaptured();
+    }
 
-        // =========================================================
-        // MODALES: ITINERARIO, COORDINACIÓN Y CALENDARIO
-        // =========================================================
-        function abrirModalItinerario() {
-            document.getElementById('itinerary-modal').classList.add('active');
-        }
+    function handleFileUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        capturedDataUrl = reader.result;
+        stopCamera();
+        showCaptured();
+      };
+      reader.readAsDataURL(file);
+    }
 
-        function cerrarModalItinerario() {
-            document.getElementById('itinerary-modal').classList.remove('active');
-        }
+    function showCaptured() {
+      document.getElementById('sim-placeholder').classList.add('hidden');
+      document.getElementById('sim-compare-wrap').classList.add('hidden');
+      document.getElementById('sim-slider-bar').classList.add('hidden');
+      const img = document.getElementById('sim-captured');
+      img.src = capturedDataUrl;
+      img.classList.remove('hidden');
+      document.getElementById('btn-simulate').disabled = false;
+      showToast('Foto lista. Presiona "Generar Simulación".');
+    }
 
-        function abrirModalOrganizador() {
-            document.getElementById('admin-modal').classList.add('active');
-            document.getElementById('input-admin-pass').focus();
-        }
-
-        function cerrarModalOrganizador() {
-            document.getElementById('admin-modal').classList.remove('active');
-        }
-
-        function verificarAdmin() {
-            const passInput = document.getElementById('input-admin-pass');
-            const errorAdmin = document.getElementById('error-admin');
-
-            if (passInput.value.trim().toUpperCase() === 'UTPL2026') {
-                errorAdmin.classList.add('hidden');
-                document.getElementById('admin-login').classList.add('hidden');
-                document.getElementById('admin-panel').classList.remove('hidden');
-                renderizarTablaCodigos();
+    // Compress and resize image to JPEG before sending to Gemini for much faster AI response
+    function compressForAI(dataUrl, maxDim = 768, quality = 0.8) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
             } else {
-                errorAdmin.classList.remove('hidden');
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
             }
-        }
+          }
+          const c = document.createElement('canvas');
+          c.width = w;
+          c.height = h;
+          const ctx = c.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const compressed = c.toDataURL('image/jpeg', quality);
+          resolve(compressed);
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
+    }
 
-        function renderizarTablaCodigos() {
-            const contenedor = document.getElementById('lista-codigos-body');
-            const filtro = (document.getElementById('buscador-funcionarios').value || '').trim().toUpperCase();
+    function resetSimulator() {
+      stopCamera();
+      capturedDataUrl = null;
+      document.getElementById('sim-captured').classList.add('hidden');
+      document.getElementById('sim-compare-wrap').classList.add('hidden');
+      document.getElementById('sim-slider-bar').classList.add('hidden');
+      document.getElementById('sim-placeholder').classList.remove('hidden');
+      document.getElementById('btn-simulate').disabled = true;
+    }
 
-            const filtrados = SORTEO_OFICIAL.filter(item =>
-                item.dador.toUpperCase().includes(filtro) ||
-                item.codigo.includes(filtro)
-            );
+    function createLocalSmile(dataUrl, whiteness) {
+      return new Promise(resolve => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          const c = document.createElement('canvas');
+          c.width = img.width;
+          c.height = img.height;
+          const ctx = c.getContext('2d');
+          ctx.drawImage(img, 0, 0);
 
-            if (filtrados.length === 0) {
-                contenedor.innerHTML = `
-                    <div class="p-6 text-center text-xs text-slate-400">
-                        No se encontraron coincidencias.
-                    </div>
-                `;
-                return;
+          const imgData = ctx.getImageData(0, 0, c.width, c.height);
+          const d = imgData.data;
+
+          // Target shade tint based on selected preset (B1, BL1, A1, BL2)
+          const shadeTargets = {
+            natural:      { r: 248, g: 246, b: 238 }, // B1
+            hollywood:    { r: 255, g: 255, b: 255 }, // BL1
+            aclaramiento: { r: 245, g: 242, b: 232 }, // A1
+            juvenil:      { r: 252, g: 252, b: 250 }  // BL2
+          };
+          const target = shadeTargets[selectedPreset.id] || shadeTargets.natural;
+          const strength = Math.max(0.25, Math.min(0.95, whiteness / 100));
+
+          // Mouth / smile region of interest (centered lower face)
+          const cx = c.width * 0.5;
+          const cy = c.height * 0.62;
+          const rx = c.width * 0.22;
+          const ry = c.height * 0.11;
+
+          for (let y = Math.max(0, Math.floor(cy - ry)); y < Math.min(c.height, Math.ceil(cy + ry)); y++) {
+            for (let x = Math.max(0, Math.floor(cx - rx)); x < Math.min(c.width, Math.ceil(cx + rx)); x++) {
+              const dx = (x - cx) / rx;
+              const dy = (y - cy) / ry;
+              const dist = dx * dx + dy * dy;
+              if (dist > 1) continue;
+
+              const idx = (y * c.width + x) * 4;
+              const r = d[idx];
+              const g = d[idx + 1];
+              const b = d[idx + 2];
+
+              // Luminance and color metrics to isolate teeth vs. skin/lips
+              const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+              const maxC = Math.max(r, g, b);
+              const minC = Math.min(r, g, b);
+              const sat = maxC === 0 ? 0 : (maxC - minC) / maxC;
+              const redness = r - Math.max(g, b);
+
+              // Teeth pixels: bright enough, low-to-medium saturation, not strongly red (lips)
+              if (lum > 105 && sat < 0.38 && redness < 42) {
+                const edgeFade = 1 - Math.pow(dist, 2);
+                const lumFactor = Math.min(1, (lum - 95) / 85);
+                const blend = strength * edgeFade * lumFactor * 0.85;
+
+                // Lift brightness while neutralizing yellow/gray tint toward target Vita shade
+                d[idx]     = Math.min(255, r + (target.r - r) * blend + 14 * blend);
+                d[idx + 1] = Math.min(255, g + (target.g - g) * blend + 18 * blend);
+                d[idx + 2] = Math.min(255, b + (target.b - b) * blend + 24 * blend);
+              }
             }
+          }
 
-            contenedor.innerHTML = filtrados.map((item, index) => `
-                <div class="flex items-center justify-between gap-3 px-4 py-3 hover:bg-amber-50/50 transition text-left">
-                    <div class="min-w-0">
-                        <p class="text-xs font-bold text-gala-midnight truncate">
-                            ${index + 1}. ${item.dador}
-                        </p>
-                        <p class="text-[11px] font-mono font-bold text-gala-goldDark mt-0.5">
-                            Código numérico: <span class="bg-amber-100/90 px-2.5 py-0.5 rounded text-gala-midnight tracking-widest">${item.codigo}</span>
-                        </p>
-                    </div>
-                    <button
-                        onclick="copiarInvitacionIndividual('${item.dador}', '${item.codigo}')"
-                        class="shrink-0 px-3 py-1.5 rounded-lg bg-gala-midnight/10 hover:bg-gala-midnight hover:text-gala-goldLight text-gala-midnight text-[10px] font-bold uppercase tracking-wider transition cursor-pointer"
-                    >
-                        <i class="fa-regular fa-copy mr-1"></i> Copiar
-                    </button>
-                </div>
-            `).join('');
-        }
+          ctx.putImageData(imgData, 0, 0);
+          resolve(c.toDataURL('image/png'));
+        };
+        img.src = dataUrl;
+      });
+    }
 
-        function copiarTextoPortapapeles(texto, mensajeExito) {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(texto).then(() => {
-                    mostrarAviso(mensajeExito);
-                }).catch(() => {
-                    fallbackCopiar(texto, mensajeExito);
-                });
-            } else {
-                fallbackCopiar(texto, mensajeExito);
-            }
-        }
+    async function runSimulation() {
+      if (!capturedDataUrl) return;
+      const btn = document.getElementById('btn-simulate');
+      btn.innerText = 'Optimizando y diseñando con IA...';
+      btn.disabled = true;
 
-        function fallbackCopiar(texto, mensajeExito) {
-            const ta = document.createElement('textarea');
-            ta.value = texto;
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            try {
-                document.execCommand('copy');
-                mostrarAviso(mensajeExito);
-            } catch (e) {
-                mostrarAviso('No se pudo copiar automáticamente');
-            }
-            document.body.removeChild(ta);
-        }
+      try {
+        const optimizedDataUrl = await compressForAI(capturedDataUrl, 768, 0.8);
+        const base64Data = optimizedDataUrl.split(',')[1] || '';
+        const mimeMatch = optimizedDataUrl.match(/^data:(image\/[a-zA-Z+]+);base64,/);
+        const mimeType = mimeMatch ? mimeMatch[1] : 'image/jpeg';
+        const whiteness = Number(document.getElementById('whiteness-range').value);
 
-        function copiarInvitacionIndividual(nombre, codigo) {
-            const msg = [
-                `✨ *INVITACIÓN OFICIAL — CENA NAVIDEÑA UTPL* 🎄`,
-                ``,
-                `¡Hola, *${nombre}*! 🌟`,
-                `Nos emociona compartir contigo nuestra celebración navideña este *viernes 11 de diciembre* en *Santo Domingo*.`,
-                ``,
-                `🎁 *TU CÓDIGO DE AMIGO SECRETO:*`,
-                `🔑 *${codigo}*`,
-                ``,
-                `👉 *Ingresa aquí para abrir tu invitación, ver el itinerario y descubrir a quién sorprenderás:*`,
-                `${URL_OFICIAL_PAGINA}`,
-                ``,
-                `_(Guarda tu código en secreto hasta la noche de gala ✨)_`
-            ].join('\n');
-            copiarTextoPortapapeles(msg, `Mensaje de ${nombre} listo para WhatsApp`);
-        }
-
-        function copiarTodosLosCodigos() {
-            const lineas = SORTEO_OFICIAL.map((item, i) => `${i + 1}. *${item.dador}* ➔ 🔑 *${item.codigo}*`).join('\n');
-            const textoCompleto = [
-                `🎄 *CÓDIGOS AMIGO SECRETO — CENA NAVIDEÑA UTPL* ✨`,
-                `🔗 *Enlace de la invitación:* ${URL_OFICIAL_PAGINA}`,
-                ``,
-                `${lineas}`
-            ].join('\n');
-            copiarTextoPortapapeles(textoCompleto, 'Lista elegante copiada');
-        }
-
-        // =========================================================
-        // PARTÍCULAS DORADAS AMBIENTALES
-        // =========================================================
-        function iniciarAmbiente() {
-            const canvas = document.getElementById('ambient-canvas');
-            const ctx = canvas.getContext('2d');
-            let width = 0;
-            let height = 0;
-            let particulas = [];
-
-            function redimensionar() {
-                width = canvas.width = window.innerWidth;
-                height = canvas.height = window.innerHeight;
-            }
-
-            function crearParticulas() {
-                const cantidad = Math.min(110, Math.floor((width * height) / 11500));
-                particulas = [];
-                for (let i = 0; i < cantidad; i++) {
-                    const esDorada = Math.random() < 0.55;
-                    particulas.push({
-                        x: Math.random() * width,
-                        y: Math.random() * height,
-                        r: Math.random() * 2.4 + 0.8,
-                        vy: (Math.random() * 0.55 + 0.18) * (esDorada ? -1 : 1),
-                        vx: (Math.random() - 0.5) * 0.3,
-                        fase: Math.random() * Math.PI * 2,
-                        velFase: Math.random() * 0.02 + 0.008,
-                        opacidad: Math.random() * 0.65 + 0.2,
-                        esDorada
-                    });
-                }
-            }
-
-            function animar() {
-                ctx.clearRect(0, 0, width, height);
-
-                for (let i = 0; i < particulas.length; i++) {
-                    const p = particulas[i];
-                    p.fase += p.velFase;
-                    p.y += p.vy;
-                    p.x += p.vx + Math.sin(p.fase) * 0.35;
-
-                    if (p.y > height + 10) {
-                        p.y = -10;
-                        p.x = Math.random() * width;
-                    } else if (p.y < -10) {
-                        p.y = height + 10;
-                        p.x = Math.random() * width;
-                    }
-                    if (p.x > width + 10) p.x = -10;
-                    if (p.x < -10) p.x = width + 10;
-
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                    if (p.esDorada) {
-                        ctx.fillStyle = `rgba(237, 210, 148, ${p.opacidad})`;
-                        ctx.shadowColor = 'rgba(237, 210, 148, 0.85)';
-                        ctx.shadowBlur = 7;
-                    } else {
-                        ctx.fillStyle = `rgba(255, 255, 255, ${p.opacidad * 0.7})`;
-                        ctx.shadowBlur = 0;
-                    }
-                    ctx.fill();
-                    ctx.shadowBlur = 0;
-                }
-                requestAnimationFrame(animar);
-            }
-
-            redimensionar();
-            crearParticulas();
-            animar();
-
-            window.addEventListener('resize', () => {
-                redimensionar();
-                crearParticulas();
-            });
-        }
-
-        // =========================================================
-        // ENLACES DE CALENDARIO Y ARCHIVO .ICS (CON ITINERARIO)
-        // =========================================================
-        function configurarEnlaces() {
-            const titulo = encodeURIComponent('Cena Navideña UTPL — Santo Domingo');
-            const ubicacion = encodeURIComponent('Santo Domingo, Ecuador');
-            const detalle = encodeURIComponent(
-                'ITINERARIO OFICIAL:\n' +
-                '• Viernes 11 Dic - 12:00: Arribo a Santo Domingo\n' +
-                '• Viernes 11 Dic - 13:00: Almuerzo informal de bienvenida\n' +
-                '• Viernes 11 Dic - Tarde: Registro en el hotel\n' +
-                '• Viernes 11 Dic - 20:00: Cena Navideña (Vestimenta tipo cóctel) e intercambio de Amigo Secreto (Valor base: $20)\n' +
-                '• Sábado 12 Dic - 09:00: Desayuno tipo buffet\n' +
-                '• Sábado 12 Dic - Hasta las 12:00: Salida del hotel (cada quien decide su hora de retorno; uso libre de piscina, sauna y todas las instalaciones)\n\n' +
-                'Invitación oficial: ' + URL_OFICIAL_PAGINA
-            );
-
-            document.getElementById('link-google-cal').href =
-                `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${titulo}&dates=20261211T170000Z/20261212T170000Z&details=${detalle}&location=${ubicacion}`;
-
-            document.getElementById('link-outlook-web').href =
-                `https://outlook.office.com/calendar/0/deeplink/compose?subject=${titulo}&startdt=2026-12-11T12:00:00&enddt=2026-12-12T12:00:00&body=${detalle}&location=${ubicacion}`;
-        }
-
-        function descargarICS(etiqueta) {
-            const ics = [
-                'BEGIN:VCALENDAR',
-                'VERSION:2.0',
-                'CALSCALE:GREGORIAN',
-                'METHOD:PUBLISH',
-                'PRODID:-//UTPL//Cena Navidena 2026//ES',
-                'BEGIN:VEVENT',
-                'UID:utpl-cena-navidena-2026@utpl.edu.ec',
-                'DTSTAMP:20261126T180000Z',
-                'DTSTART:20261211T170000Z',
-                'DTEND:20261212T170000Z',
-                'SUMMARY:Cena Navideña UTPL — Santo Domingo',
-                'LOCATION:Santo Domingo, Ecuador',
-                'DESCRIPTION:Viernes 11 Dic: 12:00 Llegada | 13:00 Almuerzo informal | Tarde Registro Hotel | 20:00 Cena Navideña (Vestimenta tipo cóctel) y Amigo Secreto (Valor base $20). Sábado 12 Dic: 09:00 Desayuno buffet | Salida del hotel hasta las 12:00 (uso de piscina, sauna y todas las instalaciones). Enlace: ' + URL_OFICIAL_PAGINA,
-                'STATUS:CONFIRMED',
-                'BEGIN:VALARM',
-                'TRIGGER:-P1D',
-                'ACTION:DISPLAY',
-                'DESCRIPTION:Recordatorio: Cena Navideña UTPL en Santo Domingo',
-                'END:VALARM',
-                'END:VEVENT',
-                'END:VCALENDAR'
-            ].join('\r\n');
-
-            const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'Cena-Navidena-UTPL-2026.ics';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-
-            cerrarModalCalendario();
-            mostrarAviso(`Listo para ${etiqueta}`);
-        }
-
-        function abrirModalCalendario() {
-            document.getElementById('calendar-modal').classList.add('active');
-        }
-
-        function cerrarModalCalendario() {
-            document.getElementById('calendar-modal').classList.remove('active');
-        }
-
-        function mostrarAviso(texto) {
-            const toast = document.getElementById('toast-msg');
-            document.getElementById('toast-text').textContent = texto;
-            toast.classList.add('visible');
-            setTimeout(() => toast.classList.remove('visible'), 3200);
-        }
-
-        // =========================================================
-        // CUENTA REGRESIVA A LA CENA NAVIDEÑA (11 DIC 2026, 20:00)
-        // =========================================================
-        function iniciarCuentaRegresiva() {
-            const meta = new Date('2026-12-11T20:00:00-05:00').getTime();
-
-            function tick() {
-                const diff = meta - Date.now();
-                if (diff <= 0) {
-                    ['cd-days', 'cd-hours', 'cd-mins', 'cd-secs'].forEach(id => {
-                        document.getElementById(id).textContent = '00';
-                    });
-                    return;
-                }
-                const d = Math.floor(diff / 86400000);
-                const h = Math.floor((diff % 86400000) / 3600000);
-                const m = Math.floor((diff % 3600000) / 60000);
-                const s = Math.floor((diff % 60000) / 1000);
-
-                document.getElementById('cd-days').textContent = String(d).padStart(2, '0');
-                document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
-                document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
-                document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
-            }
-
-            tick();
-            setInterval(tick, 1000);
-        }
-
-        window.addEventListener('load', () => {
-            iniciarAmbiente();
-            configurarEnlaces();
-            iniciarCuentaRegresiva();
+        // Llama de forma segura a tu Edge Function en Supabase (donde está oculta tu GEMINI_API_KEY)
+        const response = await fetch(SUPABASE_FUNCTION_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            apikey: SUPABASE_KEY,
+            Authorization: `Bearer ${SUPABASE_KEY}`
+          },
+          body: JSON.stringify({
+            imageBase64: base64Data,
+            mimeType,
+            presetName: selectedPreset.name,
+            shade: selectedPreset.shade,
+            whiteness
+          })
         });
-    </script>
+
+        const result = await response.json();
+        if (!response.ok || !result?.image) {
+          throw new Error(result?.error || `Error HTTP ${response.status}`);
+        }
+
+        const resultUrl = result.image;
+
+        document.getElementById('sim-captured').classList.add('hidden');
+        document.getElementById('sim-before').src = capturedDataUrl;
+        document.getElementById('sim-after').src = resultUrl;
+        document.getElementById('sim-badge-after').innerText = `Después IA (${selectedPreset.shade})`;
+        document.getElementById('sim-compare-wrap').classList.remove('hidden');
+        const bar = document.getElementById('sim-slider-bar');
+        bar.classList.remove('hidden');
+        bar.classList.add('flex');
+        showToast('¡Diseño de sonrisa IA listo! Desliza para comparar antes y después.');
+      } catch (err) {
+        console.warn('Edge Function de Supabase no disponible, usando respaldo local:', err.message);
+        const whiteness = Number(document.getElementById('whiteness-range').value);
+        const localUrl = await createLocalSmile(capturedDataUrl, whiteness);
+        document.getElementById('sim-captured').classList.add('hidden');
+        document.getElementById('sim-before').src = capturedDataUrl;
+        document.getElementById('sim-after').src = localUrl;
+        document.getElementById('sim-badge-after').innerText = `Después (${selectedPreset.shade} · Preliminar)`;
+        document.getElementById('sim-compare-wrap').classList.remove('hidden');
+        const bar = document.getElementById('sim-slider-bar');
+        bar.classList.remove('hidden');
+        bar.classList.add('flex');
+        showToast('Mostrando simulación preliminar. Verifica tu SUPABASE_URL y la función simulate-smile.');
+      } finally {
+        btn.innerText = 'Generar Simulación';
+        btn.disabled = false;
+      }
+    }
+
+    function addMed(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-med-name').value.trim();
+      const dose = document.getElementById('new-med-dose').value.trim() || 'Según indicación';
+      if (!name) return;
+      const p = patients.find(x => x.id === selectedPatientId);
+      if (p) {
+        p.meds.unshift({ name, dose });
+        renderPortal();
+        showToast('Medicamento recetado al paciente.');
+      }
+    }
+
+    function addAgendaItem(e) {
+      e.preventDefault();
+      agenda.push({
+        id: 'a' + Date.now(),
+        patientName: document.getElementById('ag-name').value.trim(),
+        time: document.getElementById('ag-time').value,
+        location: document.getElementById('ag-loc').value,
+        service: document.getElementById('ag-service').value.trim() || 'Cita de Diagnóstico',
+        status: 'Confirmada'
+      });
+      agenda.sort((a, b) => a.time.localeCompare(b.time));
+      e.target.reset();
+      renderPortal();
+      showToast('Cita agendada correctamente.');
+    }
+
+    function toggleAgenda(id) {
+      agenda = agenda.map(a => a.id === id ? { ...a, status: a.status === 'Atendida' ? 'Confirmada' : 'Atendida' } : a);
+      renderPortal();
+    }
+
+    function updateCompare(val) {
+      const clip = document.getElementById('sim-after-clip');
+      const div = document.getElementById('sim-divider');
+      if (clip) clip.style.clipPath = `inset(0 ${100 - val}% 0 0)`;
+      if (div) div.style.left = `${val}%`;
+    }
+
+    function renderTestUsers() {
+      const list = document.getElementById('test-users-list');
+      if (!list) return;
+      list.innerHTML = TEST_USERS.map(acc => `
+        <button
+          type="button"
+          onclick="fillLogin('${acc.email}', '${acc.password}')"
+          class="w-full text-left px-3.5 py-2.5 rounded-xl bg-brand-50/70 hover:bg-brand-100/80 border border-brand-200 transition-all text-xs flex items-center justify-between gap-2"
+        >
+          <div class="min-w-0">
+            <p class="font-bold text-brand-950 truncate">${acc.email}</p>
+            <p class="text-[11px] text-slate-500">Clave: <span class="font-mono font-semibold text-brand-700">${acc.password}</span></p>
+          </div>
+          <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-brand-900 text-white shrink-0">
+            ${acc.role === 'doctor' ? 'Doctor' : acc.role === 'secretary' ? 'Secretaría' : 'Paciente'}
+          </span>
+        </button>
+      `).join('');
+    }
+
+    function fillLogin(email, pass) {
+      document.getElementById('login-email').value = email;
+      document.getElementById('login-pass').value = pass;
+      document.getElementById('login-error').classList.add('hidden');
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      const pass = document.getElementById('login-pass').value;
+      const errBox = document.getElementById('login-error');
+      const matched = TEST_USERS.find(u => u.email.toLowerCase() === email && u.password === pass);
+      if (!matched) {
+        errBox.innerText = 'Correo o contraseña incorrectos. Verifica las cuentas de prueba.';
+        errBox.classList.remove('hidden');
+        showToast('Credenciales inválidas', 'error');
+        return;
+      }
+      errBox.classList.add('hidden');
+      currentUser = matched;
+      document.getElementById('drawer-auth-title').innerText = 'Portal Clínico 360';
+      document.getElementById('drawer-auth-desc').innerText = matched.name;
+      document.getElementById('drawer-logout-btn').classList.remove('hidden');
+      navigateTo('portal');
+      showToast(`Bienvenido/a, ${matched.name}`);
+    }
+
+    function logout() {
+      currentUser = null;
+      document.getElementById('drawer-auth-title').innerText = 'Iniciar Sesión';
+      document.getElementById('drawer-auth-desc').innerText = 'Doctores, secretaría y pacientes';
+      document.getElementById('drawer-logout-btn').classList.add('hidden');
+      navigateTo('home');
+      showToast('Sesión cerrada correctamente.');
+    }
+
+    function previewInternalEmail() {
+      const raw = document.getElementById('nu-name').value.trim().toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, '.');
+      document.getElementById('nu-email-preview').innerText = `${raw || 'nombre'}@odontostetic.ec`;
+    }
+
+    function createUserAccount(e) {
+      e.preventDefault();
+      const name = document.getElementById('nu-name').value.trim();
+      const cedula = document.getElementById('nu-id').value.trim();
+      const phone = document.getElementById('nu-phone').value.trim();
+      const role = document.getElementById('nu-role').value;
+      const dob = document.getElementById('nu-dob').value;
+      const location = document.getElementById('nu-loc').value;
+      const allergies = document.getElementById('nu-allergies').value.trim() || 'Ninguna';
+      const password = document.getElementById('nu-pass').value.trim() || 'Odonto2026!';
+      const email = document.getElementById('nu-email-preview').innerText;
+
+      TEST_USERS.push({
+        email,
+        password,
+        role,
+        name,
+        title: role === 'doctor' ? 'Doctor Especialista' : role === 'secretary' ? 'Secretaría · Agenda' : 'Paciente Registrado'
+      });
+      renderTestUsers();
+
+      if (role === 'patient') {
+        const newP = {
+          id: 'p' + Date.now(),
+          name, email, phone, cedula, dob, location, allergies,
+          treatment: 'Valoración Inicial',
+          status: 'Activo',
+          notes: [{ date: 'Hoy', text: `Ficha creada por ${currentUser?.name || 'Clínica'}.`, author: currentUser?.name || 'Sistema' }],
+          meds: [],
+          reminders: []
+        };
+        patients.unshift(newP);
+        selectedPatientId = newP.id;
+      }
+
+      e.target.reset();
+      document.getElementById('nu-email-preview').innerText = 'nombre@odontostetic.ec';
+      renderPortal();
+      showToast(`Usuario creado: ${email}`);
+    }
+
+    function selectPatient(id) {
+      selectedPatientId = id;
+      renderPortal();
+    }
+
+    function renderPortal() {
+      if (!currentUser) return;
+      document.getElementById('portal-role').innerText = currentUser.title;
+      document.getElementById('portal-name').innerText = `Hola, ${currentUser.name}`;
+      document.getElementById('portal-email').innerText = currentUser.email;
+
+      const isStaff = currentUser.role !== 'patient';
+      document.getElementById('daily-banner').classList.toggle('hidden', !isStaff);
+      document.getElementById('create-user-panel').classList.toggle('hidden', !isStaff);
+      document.getElementById('agenda-panel').classList.toggle('hidden', !isStaff);
+      document.getElementById('patients-sidebar').classList.toggle('hidden', !isStaff);
+      document.getElementById('patient-detail-col').className = isStaff
+        ? 'lg:col-span-8 bg-white rounded-3xl p-6 border border-brand-200 shadow-sm space-y-6'
+        : 'lg:col-span-12 bg-white rounded-3xl p-6 border border-brand-200 shadow-sm space-y-6';
+
+      if (isStaff) {
+        const pending = agenda.filter(a => a.status !== 'Atendida');
+        document.getElementById('daily-banner-title').innerText = `Resumen del día · ${pending.length} citas pendientes`;
+        document.getElementById('daily-banner-text').innerText = pending.length
+          ? `Próximo paciente: ${pending[0].patientName} a las ${pending[0].time} (${pending[0].location}).`
+          : 'Todas las citas programadas para hoy han sido atendidas.';
+
+        document.getElementById('agenda-grid').innerHTML = agenda.map(a => `
+          <div class="p-4 rounded-2xl border ${a.status === 'Atendida' ? 'bg-slate-50 border-slate-200 opacity-75' : 'bg-brand-50/40 border-brand-200'} flex flex-col justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex justify-between items-center">
+                <span class="text-xs font-extrabold text-brand-950">${a.time}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${a.status === 'Atendida' ? 'bg-slate-200 text-slate-600' : 'bg-brand-600 text-white'}">${a.status}</span>
+              </div>
+              <p class="text-sm font-bold text-brand-950">${a.patientName}</p>
+              <p class="text-xs text-slate-600">${a.service}</p>
+              <p class="text-[11px] text-slate-500">${a.location}</p>
+            </div>
+            <button type="button" onclick="toggleAgenda('${a.id}')" class="w-full py-1.5 rounded-lg border border-brand-200 hover:bg-brand-100 text-[11px] font-semibold text-brand-900">
+              ${a.status === 'Atendida' ? 'Reabrir cita' : 'Marcar como atendida'}
+            </button>
+          </div>
+        `).join('');
+
+        document.getElementById('patients-list').innerHTML = patients.map(p => `
+          <button type="button" onclick="selectPatient('${p.id}')" class="w-full text-left p-3 rounded-2xl border transition-all ${
+            p.id === selectedPatientId ? 'bg-brand-900 text-white border-brand-900' : 'bg-brand-50/50 hover:bg-brand-50 text-brand-950 border-brand-200'
+          }">
+            <p class="font-bold text-xs">${p.name}</p>
+            <p class="text-[11px] truncate ${p.id === selectedPatientId ? 'text-brand-200' : 'text-slate-500'}">${p.treatment}</p>
+          </button>
+        `).join('');
+      }
+
+      const activePatient = isStaff
+        ? (patients.find(p => p.id === selectedPatientId) || patients[0])
+        : (patients.find(p => p.email.toLowerCase() === currentUser.email.toLowerCase()) || patients[0]);
+
+      if (!activePatient) return;
+
+      document.getElementById('patient-detail-content').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-brand-100 pb-4">
+          <div>
+            <h3 class="text-xl font-extrabold text-brand-950">${activePatient.name}</h3>
+            <p class="text-xs text-slate-500">${activePatient.treatment} · ${activePatient.phone} · ${activePatient.location || 'Quito'}</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-brand-100 text-brand-800 text-xs font-bold">${activePatient.status}</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
+          <div class="space-y-3">
+            <h4 class="font-extrabold text-sm text-brand-950">Notas Clínicas</h4>
+            <div class="space-y-2">
+              ${activePatient.notes.length
+                ? activePatient.notes.map(n => `<div class="p-3 rounded-xl bg-brand-50/60 border border-brand-100 text-xs"><p class="text-brand-950">${n.text}</p><p class="text-[10px] text-slate-500 mt-1">${n.date} · ${n.author}</p></div>`).join('')
+                : '<p class="text-xs text-slate-400">Sin notas registradas.</p>'}
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <h4 class="font-extrabold text-sm text-brand-950">Medicamentos</h4>
+            ${isStaff ? `
+              <form onsubmit="addMed(event)" class="space-y-2">
+                <input id="new-med-name" type="text" required placeholder="Nombre del medicamento" class="w-full px-3 py-2 rounded-xl border border-brand-200 text-xs outline-none" />
+                <div class="flex gap-2">
+                  <input id="new-med-dose" type="text" placeholder="Dosis / Frecuencia" class="flex-1 px-3 py-2 rounded-xl border border-brand-200 text-xs outline-none" />
+                  <button type="submit" class="px-3.5 py-2 rounded-xl bg-brand-600 text-white font-bold text-xs">Recetar</button>
+                </div>
+              </form>
+            ` : ''}
+            <div class="space-y-2">
+              ${activePatient.meds.length
+                ? activePatient.meds.map(m => `<div class="p-3 rounded-xl bg-brand-50 border border-brand-100 text-xs"><p class="font-bold text-brand-950">${m.name}</p><p class="text-brand-700 text-[11px]">${m.dose}</p></div>`).join('')
+                : '<p class="text-xs text-slate-400">Sin medicamentos activos.</p>'}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function submitLead(e) {
+      e.preventDefault();
+      const name = document.getElementById('lead-name').value.trim();
+      const phone = document.getElementById('lead-phone').value.trim();
+      if (!name || !phone) return;
+      patients.unshift({
+        id: 'p' + Date.now(),
+        name,
+        email: `${name.toLowerCase().replace(/\s+/g, '.')}@prospecto.ec`,
+        phone,
+        location: 'Quito',
+        treatment: `Simulación IA: ${selectedPreset.name} (${selectedPreset.shade})`,
+        status: 'Prospecto IA',
+        notes: [{ date: 'Hoy', text: 'Envió simulación desde la web.', author: 'Sistema IA' }],
+        meds: [],
+        reminders: []
+      });
+      e.target.reset();
+      showToast('¡Solicitud enviada! Nuestro equipo te contactará pronto.');
+    }
+
+    // Init
+    renderFAQs();
+    renderPresets();
+    renderTestUsers();
+  </script>
 </body>
 </html>
