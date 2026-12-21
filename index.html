@@ -618,7 +618,7 @@
 
   <script>
     // Configuración segura para GitHub Pages + Supabase (sin API Key de Google expuesta)
-    const SUPABASE_URL = 'https://TU_PROYECTO.supabase.co'; // <-- Reemplaza con tu Project URL de Supabase
+    const SUPABASE_URL = 'https://jwtdgseiolwonwtqpzmq.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_OhWibOAEI2pu-audP7SqEQ_XSviwaKv';
     const SUPABASE_FUNCTION_URL = `${SUPABASE_URL}/functions/v1/simulate-smile`;
 
@@ -681,7 +681,7 @@
       el.innerText = msg;
       el.classList.remove('hidden');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3500);
     }
 
     function toggleMenu(open) {
@@ -800,7 +800,6 @@
       showToast('Foto lista. Presiona "Generar Simulación".');
     }
 
-    // Compress and resize image to JPEG before sending to Gemini for much faster AI response
     function compressForAI(dataUrl, maxDim = 768, quality = 0.8) {
       return new Promise((resolve) => {
         const img = new Image();
@@ -821,8 +820,7 @@
           c.height = h;
           const ctx = c.getContext('2d');
           ctx.drawImage(img, 0, 0, w, h);
-          const compressed = c.toDataURL('image/jpeg', quality);
-          resolve(compressed);
+          resolve(c.toDataURL('image/jpeg', quality));
         };
         img.onerror = () => resolve(dataUrl);
         img.src = dataUrl;
@@ -839,76 +837,6 @@
       document.getElementById('btn-simulate').disabled = true;
     }
 
-    function createLocalSmile(dataUrl, whiteness) {
-      return new Promise(resolve => {
-        const img = new Image();
-        img.crossOrigin = 'anonymous';
-        img.onload = () => {
-          const c = document.createElement('canvas');
-          c.width = img.width;
-          c.height = img.height;
-          const ctx = c.getContext('2d');
-          ctx.drawImage(img, 0, 0);
-
-          const imgData = ctx.getImageData(0, 0, c.width, c.height);
-          const d = imgData.data;
-
-          // Target shade tint based on selected preset (B1, BL1, A1, BL2)
-          const shadeTargets = {
-            natural:      { r: 248, g: 246, b: 238 }, // B1
-            hollywood:    { r: 255, g: 255, b: 255 }, // BL1
-            aclaramiento: { r: 245, g: 242, b: 232 }, // A1
-            juvenil:      { r: 252, g: 252, b: 250 }  // BL2
-          };
-          const target = shadeTargets[selectedPreset.id] || shadeTargets.natural;
-          const strength = Math.max(0.25, Math.min(0.95, whiteness / 100));
-
-          // Mouth / smile region of interest (centered lower face)
-          const cx = c.width * 0.5;
-          const cy = c.height * 0.62;
-          const rx = c.width * 0.22;
-          const ry = c.height * 0.11;
-
-          for (let y = Math.max(0, Math.floor(cy - ry)); y < Math.min(c.height, Math.ceil(cy + ry)); y++) {
-            for (let x = Math.max(0, Math.floor(cx - rx)); x < Math.min(c.width, Math.ceil(cx + rx)); x++) {
-              const dx = (x - cx) / rx;
-              const dy = (y - cy) / ry;
-              const dist = dx * dx + dy * dy;
-              if (dist > 1) continue;
-
-              const idx = (y * c.width + x) * 4;
-              const r = d[idx];
-              const g = d[idx + 1];
-              const b = d[idx + 2];
-
-              // Luminance and color metrics to isolate teeth vs. skin/lips
-              const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-              const maxC = Math.max(r, g, b);
-              const minC = Math.min(r, g, b);
-              const sat = maxC === 0 ? 0 : (maxC - minC) / maxC;
-              const redness = r - Math.max(g, b);
-
-              // Teeth pixels: bright enough, low-to-medium saturation, not strongly red (lips)
-              if (lum > 105 && sat < 0.38 && redness < 42) {
-                const edgeFade = 1 - Math.pow(dist, 2);
-                const lumFactor = Math.min(1, (lum - 95) / 85);
-                const blend = strength * edgeFade * lumFactor * 0.85;
-
-                // Lift brightness while neutralizing yellow/gray tint toward target Vita shade
-                d[idx]     = Math.min(255, r + (target.r - r) * blend + 14 * blend);
-                d[idx + 1] = Math.min(255, g + (target.g - g) * blend + 18 * blend);
-                d[idx + 2] = Math.min(255, b + (target.b - b) * blend + 24 * blend);
-              }
-            }
-          }
-
-          ctx.putImageData(imgData, 0, 0);
-          resolve(c.toDataURL('image/png'));
-        };
-        img.src = dataUrl;
-      });
-    }
-
     async function runSimulation() {
       if (!capturedDataUrl) return;
       const btn = document.getElementById('btn-simulate');
@@ -916,15 +844,16 @@
       btn.disabled = true;
 
       try {
-        const optimizedDataUrl = await compressForAI(capturedDataUrl, 768, 0.8);
+        // Optimizado a 512px y calidad 0.72 para reducir latencia de subida y respuesta
+        const optimizedDataUrl = await compressForAI(capturedDataUrl, 512, 0.72);
         const base64Data = optimizedDataUrl.split(',')[1] || '';
         const mimeMatch = optimizedDataUrl.match(/^data:(image\/[a-zA-Z+]+);base64,/);
         const mimeType = mimeMatch ? mimeMatch[1] : 'image/jpeg';
         const whiteness = Number(document.getElementById('whiteness-range').value);
 
-        // Llama de forma segura a tu Edge Function en Supabase (donde está oculta tu GEMINI_API_KEY)
         const response = await fetch(SUPABASE_FUNCTION_URL, {
           method: 'POST',
+          mode: 'cors',
           headers: {
             'Content-Type': 'application/json',
             apikey: SUPABASE_KEY,
@@ -939,16 +868,20 @@
           })
         });
 
-        const result = await response.json();
+        let result = {};
+        try {
+          result = await response.json();
+        } catch {
+          throw new Error(`Respuesta inválida del servidor (HTTP ${response.status})`);
+        }
+
         if (!response.ok || !result?.image) {
           throw new Error(result?.error || `Error HTTP ${response.status}`);
         }
 
-        const resultUrl = result.image;
-
         document.getElementById('sim-captured').classList.add('hidden');
         document.getElementById('sim-before').src = capturedDataUrl;
-        document.getElementById('sim-after').src = resultUrl;
+        document.getElementById('sim-after').src = result.image;
         document.getElementById('sim-badge-after').innerText = `Después IA (${selectedPreset.shade})`;
         document.getElementById('sim-compare-wrap').classList.remove('hidden');
         const bar = document.getElementById('sim-slider-bar');
@@ -956,18 +889,8 @@
         bar.classList.add('flex');
         showToast('¡Diseño de sonrisa IA listo! Desliza para comparar antes y después.');
       } catch (err) {
-        console.warn('Edge Function de Supabase no disponible, usando respaldo local:', err.message);
-        const whiteness = Number(document.getElementById('whiteness-range').value);
-        const localUrl = await createLocalSmile(capturedDataUrl, whiteness);
-        document.getElementById('sim-captured').classList.add('hidden');
-        document.getElementById('sim-before').src = capturedDataUrl;
-        document.getElementById('sim-after').src = localUrl;
-        document.getElementById('sim-badge-after').innerText = `Después (${selectedPreset.shade} · Preliminar)`;
-        document.getElementById('sim-compare-wrap').classList.remove('hidden');
-        const bar = document.getElementById('sim-slider-bar');
-        bar.classList.remove('hidden');
-        bar.classList.add('flex');
-        showToast('Mostrando simulación preliminar. Verifica tu SUPABASE_URL y la función simulate-smile.');
+        console.error('Error llamando a Supabase simulate-smile:', err);
+        showToast(`Error IA (Supabase): ${err.message}`, 'error');
       } finally {
         btn.innerText = 'Generar Simulación';
         btn.disabled = false;
