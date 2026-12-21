@@ -2,8 +2,18 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Odontostetic by Danny Paredes · Quito</title>
+  <meta name="description" content="Odontología estética y general en Quito. Simulador de sonrisa con IA, carillas, blanqueamiento y portal clínico 360." />
+  <meta name="theme-color" content="#111827" />
+
+  <!-- Soporte para instalar en iPhone (iOS) y Android (PWA) -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Odontostetic" />
+  <link rel="apple-touch-icon" href="https://scontent.fuio13-1.fna.fbcdn.net/v/t39.30808-6/825340731_1679695597499665_8403731109363680448_n.jpg?stp=dst-jpg_tt6&cstp=mx1254x1254&ctp=s1254x1254&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=fw5FH_imSXkQ7kNvwFOqrP7&_nc_oc=AdqJ7EDulkq3VX_EN0Tw5Ib_oLvRMVNweB88xaVKeHW1jV6a4SUHBV139o1zLVw7AL8&_nc_zt=23&_nc_ht=scontent.fuio13-1.fna&_nc_gid=rCJmDJDBzYrDF74mmkk53Q&_nc_ss=70389&oh=00_AQXId1T4FIOl2t4PmJkxl8q1zXx8Xr2k8DNHkFa4LOyZLQ&oe=6B2F0255" />
+
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -11,15 +21,16 @@
         extend: {
           colors: {
             brand: {
-              50: '#f0fafa',
-              100: '#d7f1f0',
-              200: '#b0e3e1',
-              500: '#149a99',
-              600: '#0c7c7b',
-              700: '#0b6364',
-              800: '#0e4f51',
-              900: '#0b3236',
-              950: '#071f22'
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              200: '#99f6e4',
+              400: '#2dd4bf',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+              950: '#042f2e'
             }
           }
         }
@@ -32,14 +43,16 @@
   <style>
     body {
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      background-color: #f4fafa;
-      color: #0b2226;
+      background-color: #f4fbfb;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
     }
     .gradient-brand {
-      background: linear-gradient(135deg, #0b3236 0%, #0c7c7b 55%, #149a99 100%);
+      background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
     }
-    .gradient-soft {
-      background: linear-gradient(180deg, #f0fafa 0%, #ffffff 100%);
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
     }
     .hidden-view {
       display: none !important;
@@ -49,10 +62,61 @@
 <body class="min-h-screen flex flex-col selection:bg-brand-600 selection:text-white">
 
   <!-- Toast -->
-  <div id="toast" class="fixed top-5 right-5 z-[60] hidden px-4 py-3 rounded-2xl shadow-xl border text-xs font-semibold items-center gap-2 transition-all"></div>
+  <div id="toast" class="fixed top-5 right-5 z-[70] hidden px-4 py-3 rounded-2xl shadow-xl border text-xs font-semibold items-center gap-2 transition-all"></div>
+
+  <!-- Modal de instalación para iPhone (iOS) y Android -->
+  <div id="install-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4">
+    <div class="absolute inset-0 bg-brand-950/70 backdrop-blur-sm" onclick="closeInstallModal()"></div>
+    <div class="relative w-full max-w-md bg-white rounded-[2rem] p-6 sm:p-8 shadow-2xl border border-brand-100 space-y-5">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <img
+            src="https://scontent.fuio13-1.fna.fbcdn.net/v/t39.30808-6/825340731_1679695597499665_8403731109363680448_n.jpg?stp=dst-jpg_tt6&cstp=mx1254x1254&ctp=s1254x1254&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=fw5FH_imSXkQ7kNvwFOqrP7&_nc_oc=AdqJ7EDulkq3VX_EN0Tw5Ib_oLvRMVNweB88xaVKeHW1jV6a4SUHBV139o1zLVw7AL8&_nc_zt=23&_nc_ht=scontent.fuio13-1.fna&_nc_gid=rCJmDJDBzYrDF74mmkk53Q&_nc_ss=70389&oh=00_AQXId1T4FIOl2t4PmJkxl8q1zXx8Xr2k8DNHkFa4LOyZLQ&oe=6B2F0255"
+            alt="App Odontostetic"
+            class="w-12 h-12 rounded-2xl object-cover border border-brand-200 shadow-sm"
+          />
+          <div>
+            <h3 class="font-extrabold text-brand-950 text-lg leading-tight">Instalar App Odontostetic</h3>
+            <p class="text-xs text-brand-600 font-semibold">Acceso rápido desde tu pantalla de inicio</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeInstallModal()" class="p-2 rounded-xl hover:bg-brand-50 text-slate-500">✕</button>
+      </div>
+
+      <!-- Botón directo Android / Chrome cuando esté disponible -->
+      <div id="android-install-box" class="hidden p-4 rounded-2xl bg-brand-50 border border-brand-200 space-y-2">
+        <p class="text-xs font-bold text-brand-950">Android detectado</p>
+        <button type="button" onclick="triggerNativeInstall()" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-xs shadow-md">
+          Instalar ahora en mi teléfono
+        </button>
+      </div>
+
+      <!-- Instrucciones iPhone (Safari) -->
+      <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+        <p class="text-xs font-extrabold text-slate-900 flex items-center gap-2">
+          <span>En iPhone (Safari):</span>
+        </p>
+        <ol class="text-xs text-slate-600 space-y-1.5 list-decimal list-inside">
+          <li>Toca el botón <strong>Compartir</strong> (cuadrado con flecha hacia arriba) abajo en Safari.</li>
+          <li>Desliza y elige <strong>"Agregar a pantalla de inicio"</strong>.</li>
+          <li>Presiona <strong>Agregar</strong> arriba a la derecha.</li>
+        </ol>
+      </div>
+
+      <!-- Instrucciones Android (Chrome manual) -->
+      <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+        <p class="text-xs font-extrabold text-slate-900">En Android (Chrome):</p>
+        <ol class="text-xs text-slate-600 space-y-1.5 list-decimal list-inside">
+          <li>Toca los <strong>3 puntos (⋮)</strong> en la esquina superior derecha.</li>
+          <li>Selecciona <strong>"Instalar aplicación"</strong> o <strong>"Agregar a pantalla principal"</strong>.</li>
+          <li>Confirma tocando <strong>Instalar</strong>.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
 
   <!-- Header -->
-  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-brand-100">
+  <header class="sticky top-0 z-40 glass-card border-b border-brand-100">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
       <button type="button" onclick="navigateTo('home')" class="flex items-center gap-3 text-left group">
         <img
@@ -69,10 +133,17 @@
       <div class="flex items-center gap-2 sm:gap-3">
         <button
           type="button"
+          onclick="openInstallModal()"
+          class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-800 border border-brand-200 text-xs font-bold transition-all"
+        >
+          <span>📲</span> Instalar App
+        </button>
+        <button
+          type="button"
           onclick="navigateTo('simulator')"
           class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-md shadow-brand-600/20 transition-all"
         >
-          Simulador de Sonrisa
+          Simulador IA
         </button>
         <button
           type="button"
@@ -91,7 +162,7 @@
   <!-- Slide-out Hamburger Drawer -->
   <div id="drawer" class="fixed inset-0 z-50 hidden justify-end">
     <div class="absolute inset-0 bg-brand-950/60 backdrop-blur-sm" onclick="toggleMenu(false)"></div>
-    <aside class="relative w-full max-w-xs bg-white h-full shadow-2xl p-6 flex flex-col justify-between">
+    <aside class="relative w-full max-w-xs bg-white h-full shadow-2xl p-6 flex flex-col justify-between overflow-y-auto">
       <div class="space-y-6">
         <div class="flex items-center justify-between border-b border-brand-100 pb-4">
           <span class="font-extrabold text-brand-950 text-lg">Menú Principal</span>
@@ -111,11 +182,24 @@
             <p class="font-bold text-sm">Simulador de Sonrisa IA</p>
             <p class="text-[11px] text-brand-700">Cámara en vivo y comparador</p>
           </button>
+          <button type="button" onclick="openInstallModal(); toggleMenu(false);" class="w-full text-left p-3.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-950 border border-emerald-200 transition-all">
+            <p class="font-bold text-sm">📲 Instalar App (iPhone / Android)</p>
+            <p class="text-[11px] text-emerald-700">Llévate Odontostetic en tu celular</p>
+          </button>
           <button type="button" id="drawer-auth-btn" onclick="handleDrawerAuthClick()" class="w-full text-left p-3.5 rounded-2xl bg-brand-900 hover:bg-brand-800 text-white transition-all">
             <p class="font-bold text-sm" id="drawer-auth-title">Iniciar Sesión</p>
             <p class="text-[11px] text-brand-200" id="drawer-auth-desc">Doctores, secretaría y pacientes</p>
           </button>
         </nav>
+
+        <!-- Redes en el menú -->
+        <div class="pt-4 border-t border-brand-100 space-y-2">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Redes Sociales</p>
+          <div class="grid grid-cols-2 gap-2 text-xs font-bold">
+            <a href="https://instagram.com/dr.dannyparedes" target="_blank" rel="noreferrer" class="p-2.5 rounded-xl bg-brand-50 text-brand-800 text-center hover:bg-brand-100">IG Doctor</a>
+            <a href="https://instagram.com/odontostetic_95" target="_blank" rel="noreferrer" class="p-2.5 rounded-xl bg-brand-50 text-brand-800 text-center hover:bg-brand-100">IG Clínica</a>
+          </div>
+        </div>
       </div>
 
       <div class="space-y-3 pt-4 border-t border-brand-100">
@@ -138,38 +222,38 @@
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 pb-24">
 
     <!-- ==================== VIEW: HOME ==================== -->
-    <section id="view-home" class="space-y-16 sm:space-y-20">
-      <!-- Hero -->
-      <div class="rounded-[2rem] overflow-hidden gradient-soft border border-brand-200/80 shadow-lg shadow-brand-900/5 grid grid-cols-1 lg:grid-cols-12 items-center">
-        <div class="lg:col-span-6 p-6 sm:p-10 lg:p-14 space-y-5">
-          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-100/80 border border-brand-200 text-brand-800 text-xs font-semibold">
+    <section id="view-home" class="space-y-16 sm:space-y-24">
+      <!-- Hero Luminoso (igual a tu captura) -->
+      <div class="rounded-[2.2rem] overflow-hidden bg-gradient-to-br from-white via-[#f7fdfd] to-[#eef9f8] border border-teal-100 shadow-lg shadow-teal-900/5 grid grid-cols-1 lg:grid-cols-12 items-center relative">
+        <div class="lg:col-span-6 p-7 sm:p-11 lg:p-14 space-y-5">
+          <span class="inline-flex w-fit items-center px-3.5 py-1.5 rounded-full bg-teal-50 border border-teal-200/80 text-teal-800 text-[11px] sm:text-xs font-semibold">
             Odontología Estética y General · Quito, Ecuador
           </span>
-          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.12] tracking-tight text-brand-950">
-            Odontostetic <span class="text-brand-600">by Danny Paredes</span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold leading-[1.08] tracking-tight text-slate-900">
+            Odontostetic <span class="text-teal-700">by Danny Paredes</span>
           </h1>
           <p class="text-sm sm:text-base text-slate-600 max-w-lg leading-relaxed">
             Diseño digital de sonrisa, carillas mínimamente invasivas, blanqueamiento y cuidado integral en 4 sedes de Quito. Visualiza tu nueva sonrisa con nuestra cámara antes de tu cita de diagnóstico.
           </p>
-          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+          <div class="flex flex-col sm:flex-row gap-3 pt-1">
             <button
               type="button"
               onclick="navigateTo('simulator')"
-              class="w-full sm:w-auto justify-center px-6 py-3.5 rounded-full bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-lg shadow-brand-600/25 transition-all"
+              class="w-full sm:w-auto justify-center px-6 py-3.5 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm shadow-lg shadow-teal-700/25 transition-all"
             >
               Probar Simulador en Cámara
             </button>
             <button
               type="button"
               onclick="navigateTo(currentUser ? 'portal' : 'login')"
-              class="w-full sm:w-auto justify-center px-6 py-3.5 rounded-full bg-white hover:bg-brand-50 text-brand-900 border border-brand-200 font-bold text-sm transition-all"
+              class="w-full sm:w-auto justify-center px-6 py-3.5 rounded-full bg-white hover:bg-teal-50 text-slate-800 border border-slate-200 font-bold text-sm transition-all"
             >
               Acceso Equipo y Pacientes
             </button>
           </div>
         </div>
         <div class="lg:col-span-6 p-4 sm:p-6 lg:p-8 pt-0 lg:pt-8">
-          <div class="relative rounded-2xl overflow-hidden border-2 border-white shadow-xl aspect-[16/10] bg-brand-100">
+          <div class="relative rounded-2xl overflow-hidden border border-teal-100 shadow-xl aspect-[16/10] bg-white">
             <img
               src="https://scontent.fuio13-1.fna.fbcdn.net/v/t39.30808-6/826154518_1679704324165459_1133874161235383610_n.jpg?stp=dst-jpg_tt6&cstp=mx2172x724&ctp=s2172x724&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cc71e4&_nc_ohc=88Q6YHDPVLwQ7kNvwHJdbgq&_nc_oc=AdoExnt2V9KhEiUZUxX-H4EWp_N_ZubY_QxgyGzrO8WjGCYyPxcUX90Up8iuOxwt-tA&_nc_zt=23&_nc_ht=scontent.fuio13-1.fna&_nc_gid=_F8Ndx3RAa9GjoycDav2eA&_nc_ss=70389&oh=00_AQXqzd7FkzVfm07hX5GQ8d1uSqLG5plS4z2h0xMiKYR9VQ&oe=6B2F02FA"
               alt="Odontostetic by Danny Paredes"
@@ -179,7 +263,7 @@
         </div>
       </div>
 
-      <!-- Brand Story & Stats -->
+      <!-- Brand Story, Horarios & Stats -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         <div class="lg:col-span-5">
           <div class="rounded-[2rem] overflow-hidden shadow-xl border border-brand-200 bg-white p-2.5">
@@ -196,9 +280,9 @@
             Odontología digital diseñada para la armonía real de tu rostro.
           </h2>
           <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-            Combinamos planificación digital, carillas de resina, cerámica y cerómero, y un Portal Clínico 360° para acompañarte desde tu primera simulación en cámara hasta cada control posterior.
+            Liderada por el <strong>Dr. Danny Paredes</strong>, nuestra clínica combina planificación digital, carillas de resina, cerámica y cerómero, y un Portal Clínico 360° para acompañarte desde tu primera simulación en cámara hasta cada control posterior.
           </p>
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-2">
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-1">
             <div class="bg-white rounded-2xl p-5 border border-brand-100 shadow-sm">
               <p class="text-2xl font-extrabold text-brand-600">4 Sedes</p>
               <p class="text-xs font-medium text-slate-500 mt-1">Presencia en Quito</p>
@@ -207,12 +291,28 @@
               <p class="text-2xl font-extrabold text-brand-600">4.9 / 5</p>
               <p class="text-xs font-medium text-slate-500 mt-1">Satisfacción real</p>
             </div>
-            <div class="bg-white rounded-2xl p-5 border border-brand-100 shadow-sm">
+            <div class="bg-white rounded-2xl p-5 border border-brand-100 shadow-sm col-span-2 sm:col-span-1">
               <p class="text-2xl font-extrabold text-brand-600">360°</p>
               <p class="text-xs font-medium text-slate-500 mt-1">Seguimiento digital</p>
             </div>
           </div>
+          <div class="p-4 rounded-2xl bg-brand-50 border border-brand-200 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <span class="font-bold text-brand-950">🕒 Horarios de Atención:</span>
+            <span class="text-brand-800 font-semibold">Lun - Vie: 09:00 a 19:00 · Sáb: 09:00 a 14:00 (Con cita previa)</span>
+          </div>
         </div>
+      </div>
+
+      <!-- Banner Instalar App (iOS y Android) -->
+      <div class="rounded-[2rem] bg-white border border-brand-200 shadow-lg p-6 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="space-y-2 text-center md:text-left">
+          <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold uppercase tracking-wider">App Móvil Disponible</span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-brand-950">Lleva Odontostetic en tu iPhone o Android</h3>
+          <p class="text-sm text-slate-600 max-w-xl">Instala nuestra aplicación web en segundos sin ocupar espacio de tu tienda. Accede al simulador IA, tus citas y recordatorios con un toque.</p>
+        </div>
+        <button type="button" onclick="openInstallModal()" class="shrink-0 px-7 py-4 rounded-full gradient-brand text-white font-extrabold text-sm shadow-xl hover:scale-105 transition-transform">
+          📲 Ver cómo instalar
+        </button>
       </div>
 
       <!-- 4 Steps -->
@@ -229,7 +329,7 @@
           </div>
           <div class="bg-white rounded-3xl p-6 border border-brand-100 shadow-sm space-y-3">
             <span class="inline-block px-3 py-1 rounded-full bg-brand-600 text-white text-[11px] font-bold">Paso 02</span>
-            <h3 class="text-lg font-extrabold text-brand-950">Simulación previa</h3>
+            <h3 class="text-lg font-extrabold text-brand-950">Simulación con IA</h3>
             <p class="text-sm text-slate-600">Explora tonos (B1, BL1, A1, BL2) y compara tu antes y después al instante.</p>
           </div>
           <div class="bg-white rounded-3xl p-6 border border-brand-100 shadow-sm space-y-3">
@@ -245,7 +345,7 @@
         </div>
       </div>
 
-      <!-- Treatments (No prices) -->
+      <!-- Treatments -->
       <div class="space-y-8">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
@@ -262,7 +362,7 @@
             <h3 class="text-xl font-extrabold">Diseño de Sonrisa</h3>
             <p class="text-sm text-brand-50/90 leading-relaxed">Planificación digital mínimamente invasiva con carillas de resina, cerámica o cerómero según la armonía de tu rostro.</p>
             <ul class="space-y-2 text-xs font-medium text-brand-50 pt-2">
-              <li>✓ Simulación previa en cámara</li>
+              <li>✓ Simulación previa con IA</li>
               <li>✓ Carillas de resina, cerámica o cerómero</li>
               <li>✓ Enfoque mínimamente invasivo</li>
             </ul>
@@ -290,6 +390,37 @@
         </div>
       </div>
 
+      <!-- Redes Sociales & Comunidad -->
+      <div class="space-y-6">
+        <div class="text-center max-w-2xl mx-auto">
+          <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-brand-600">Comunidad & Casos Reales</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-950 mt-1">Síguenos en nuestras redes sociales</h2>
+          <p class="text-sm text-slate-600 mt-1">Descubre transformaciones reales, consejos de cuidado dental y novedades de nuestras 4 sedes.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <a href="https://instagram.com/dr.dannyparedes" target="_blank" rel="noreferrer" class="bg-white rounded-2xl p-5 border border-brand-200 shadow-sm hover:shadow-md hover:border-brand-500 transition-all space-y-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-pink-600">Instagram</span>
+            <p class="font-extrabold text-brand-950">@dr.dannyparedes</p>
+            <p class="text-xs text-slate-500">Casos clínicos y diseño de sonrisa</p>
+          </a>
+          <a href="https://instagram.com/odontostetic_95" target="_blank" rel="noreferrer" class="bg-white rounded-2xl p-5 border border-brand-200 shadow-sm hover:shadow-md hover:border-brand-500 transition-all space-y-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-pink-600">Instagram Clínica</span>
+            <p class="font-extrabold text-brand-950">@odontostetic_95</p>
+            <p class="text-xs text-slate-500">Promociones, tips y sedes en Quito</p>
+          </a>
+          <a href="https://wa.me/593995096284" target="_blank" rel="noreferrer" class="bg-white rounded-2xl p-5 border border-brand-200 shadow-sm hover:shadow-md hover:border-emerald-500 transition-all space-y-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600">WhatsApp Principal</span>
+            <p class="font-extrabold text-brand-950">099 509 6284</p>
+            <p class="text-xs text-slate-500">Matriz · El Recreo · Cumbayá</p>
+          </a>
+          <a href="https://wa.me/593980762463" target="_blank" rel="noreferrer" class="bg-white rounded-2xl p-5 border border-brand-200 shadow-sm hover:shadow-md hover:border-emerald-500 transition-all space-y-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600">WhatsApp Norte</span>
+            <p class="font-extrabold text-brand-950">098 076 2463</p>
+            <p class="text-xs text-slate-500">Sede Carapungo · Plaza Aya</p>
+          </a>
+        </div>
+      </div>
+
       <!-- Quito Locations -->
       <div class="space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
@@ -297,7 +428,7 @@
             <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-brand-600">Nuestras Sedes en Quito</span>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-950 mt-1">Cerca de ti en toda la ciudad</h2>
           </div>
-          <p class="text-xs font-semibold text-brand-700">Instagram: @dr.dannyparedes · @odontostetic_95</p>
+          <p class="text-xs font-semibold text-brand-700">Atención con cita previa</p>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="bg-white rounded-2xl p-5 border border-brand-200 shadow-sm flex flex-col justify-between space-y-4">
@@ -510,12 +641,12 @@
         </button>
       </div>
 
-      <!-- Create New User / Full Personal File (Doctor & Secretary) -->
+      <!-- Create New User / Full Personal File -->
       <div id="create-user-panel" class="hidden bg-white rounded-3xl p-6 border border-brand-200 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 class="font-extrabold text-lg text-brand-950">Crear Usuario / Ficha Personal</h3>
-            <p class="text-xs text-slate-500">Registra un paciente, doctor o personal de secretaría. Se generará su correo interno <strong>@odontostetic.ec</strong> y podrá iniciar sesión al instante.</p>
+            <p class="text-xs text-slate-500">Registra un paciente, doctor o personal de secretaría. Se generará su correo interno <strong>@odontostetic.ec</strong>.</p>
           </div>
           <button type="button" onclick="document.getElementById('create-user-form').classList.toggle('hidden')" class="px-4 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-800 border border-brand-200 text-xs font-bold">
             Mostrar / Ocultar Formulario
@@ -583,25 +714,37 @@
 
   </main>
 
-  <!-- Footer -->
+  <!-- Footer Completo -->
   <footer class="bg-brand-950 text-brand-100 mt-auto">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
       <div class="space-y-3">
-        <h3 class="text-white font-extrabold text-lg">Odontostetic by Danny Paredes</h3>
-        <p class="text-xs text-brand-200/80 leading-relaxed">Práctica de odontología estética y general en Quito, Ecuador, liderada por el Dr. Danny Paredes.</p>
-        <p class="text-xs text-brand-200">Instagram: @dr.dannyparedes · @odontostetic_95</p>
+        <h3 class="text-white font-extrabold text-lg">Odontostetic</h3>
+        <p class="text-xs text-brand-200/80 leading-relaxed">by Danny Paredes. Odontología estética digital y general en Quito, Ecuador.</p>
+        <div class="flex gap-2 pt-1 text-xs font-bold">
+          <a href="https://instagram.com/dr.dannyparedes" target="_blank" rel="noreferrer" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white">Instagram</a>
+          <a href="https://wa.me/593995096284" target="_blank" rel="noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200">WhatsApp</a>
+        </div>
       </div>
       <div class="space-y-1.5 text-xs text-brand-200/90">
         <p class="text-white font-bold mb-2">Sedes en Quito</p>
         <p>Matriz: Av. 6 de Diciembre y Tomás de Berlanga</p>
-        <p>Norte: Carapungo – Plaza Aya (WA: 098 076 2463)</p>
+        <p>Norte: Carapungo – Plaza Aya</p>
         <p>Sur: Centro Comercial El Recreo</p>
         <p>Cumbayá: Entrada al Parque de Cumbayá</p>
-        <p class="pt-1 font-semibold text-white">WhatsApp Principal: 099 509 6284</p>
+      </div>
+      <div class="space-y-1.5 text-xs text-brand-200/90">
+        <p class="text-white font-bold mb-2">Contacto & Redes</p>
+        <p>WhatsApp Principal: 099 509 6284</p>
+        <p>WhatsApp Carapungo: 098 076 2463</p>
+        <p>IG: @dr.dannyparedes</p>
+        <p>IG Clínica: @odontostetic_95</p>
       </div>
       <div class="space-y-2 text-xs text-brand-200/80">
         <p class="text-white font-bold">Aviso clínico</p>
-        <p class="leading-relaxed">Las simulaciones en cámara son una referencia estética preliminar y no reemplazan el diagnóstico odontológico presencial.</p>
+        <p class="leading-relaxed">Las simulaciones con IA son una referencia estética preliminar y no reemplazan el diagnóstico odontológico presencial.</p>
+        <button type="button" onclick="openInstallModal()" class="mt-2 inline-flex items-center gap-1.5 text-emerald-300 font-bold hover:underline">
+          📲 Instalar App en mi celular
+        </button>
       </div>
     </div>
   </footer>
@@ -611,12 +754,66 @@
     href="https://wa.me/593995096284?text=Hola%20Odontostetic%20by%20Danny%20Paredes,%20quiero%20agendar%20mi%20cita."
     target="_blank"
     rel="noreferrer"
-    class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 px-4 py-3 rounded-full gradient-brand text-white font-bold text-xs shadow-xl hover:scale-105 transition-transform"
+    class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 px-4 py-3 rounded-full gradient-brand border border-brand-700 text-white font-bold text-xs shadow-xl hover:scale-105 transition-transform"
   >
     WhatsApp 099 509 6284
   </a>
 
   <script>
+    // Registro dinámico de Manifest PWA para permitir instalación en Android y Chrome
+    (function setupPWAManifest() {
+      const iconUrl = 'https://scontent.fuio13-1.fna.fbcdn.net/v/t39.30808-6/825340731_1679695597499665_8403731109363680448_n.jpg?stp=dst-jpg_tt6&cstp=mx1254x1254&ctp=s1254x1254&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=fw5FH_imSXkQ7kNvwFOqrP7&_nc_oc=AdqJ7EDulkq3VX_EN0Tw5Ib_oLvRMVNweB88xaVKeHW1jV6a4SUHBV139o1zLVw7AL8&_nc_zt=23&_nc_ht=scontent.fuio13-1.fna&_nc_gid=rCJmDJDBzYrDF74mmkk53Q&_nc_ss=70389&oh=00_AQXId1T4FIOl2t4PmJkxl8q1zXx8Xr2k8DNHkFa4LOyZLQ&oe=6B2F0255';
+      const manifest = {
+        name: 'Odontostetic by Danny Paredes',
+        short_name: 'Odontostetic',
+        description: 'Simulador de Sonrisa IA y Portal Clínico 360 en Quito',
+        start_url: '.',
+        display: 'standalone',
+        background_color: '#0b3236',
+        theme_color: '#0b3236',
+        icons: [
+          { src: iconUrl, sizes: '192x192', type: 'image/jpeg' },
+          { src: iconUrl, sizes: '512x512', type: 'image/jpeg' }
+        ]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+      const link = document.createElement('link');
+      link.rel = 'manifest';
+      link.href = URL.createObjectURL(blob);
+      document.head.appendChild(link);
+    })();
+
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const box = document.getElementById('android-install-box');
+      if (box) box.classList.remove('hidden');
+    });
+
+    function openInstallModal() {
+      const m = document.getElementById('install-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeInstallModal() {
+      const m = document.getElementById('install-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    async function triggerNativeInstall() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        showToast('¡Gracias por instalar Odontostetic!');
+        closeInstallModal();
+      }
+      deferredPrompt = null;
+    }
+
     // Configuración segura para GitHub Pages + Supabase (sin API Key de Google expuesta)
     const SUPABASE_URL = 'https://jwtdgseiolwonwtqpzmq.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_OhWibOAEI2pu-audP7SqEQ_XSviwaKv';
@@ -636,9 +833,9 @@
     ];
 
     const FAQS = [
+      { q: '¿Cómo instalo la aplicación en mi iPhone o Android?', a: 'Toca el botón "Instalar App" en la parte superior o en el menú. En iPhone (Safari) usa Compartir → Agregar a pantalla de inicio. En Android (Chrome) toca Instalar aplicación.' },
       { q: '¿La simulación con cámara reemplaza el diagnóstico del Dr. Danny Paredes?', a: 'No. Es una referencia estética preliminar. Todo plan definitivo requiere una cita de diagnóstico presencial en nuestras sedes de Quito.' },
-      { q: '¿En qué sedes atienden en Quito?', a: 'Centro Norte (Matriz: Av. 6 de Diciembre y Tomás de Berlanga), Norte (Carapungo – Plaza Aya), Sur (C.C. El Recreo) y Cumbayá.' },
-      { q: '¿Cómo funciona la agenda compartida?', a: 'Al iniciar sesión, el doctor recibe un aviso automático con los pacientes pendientes del día, horarios y sede.' }
+      { q: '¿En qué sedes atienden en Quito?', a: 'Centro Norte (Matriz: Av. 6 de Diciembre y Tomás de Berlanga), Norte (Carapungo – Plaza Aya), Sur (C.C. El Recreo) y Cumbayá.' }
     ];
 
     let agenda = [
@@ -675,7 +872,7 @@
 
     function showToast(msg, type = 'success') {
       const el = document.getElementById('toast');
-      el.className = `fixed top-5 right-5 z-[60] px-4 py-3 rounded-2xl shadow-xl border text-xs font-semibold flex items-center gap-2 ${
+      el.className = `fixed top-5 right-5 z-[70] px-4 py-3 rounded-2xl shadow-xl border text-xs font-semibold flex items-center gap-2 ${
         type === 'error' ? 'bg-rose-50 border-rose-200 text-rose-800' : 'bg-brand-950 border-brand-800 text-white'
       }`;
       el.innerText = msg;
@@ -800,7 +997,7 @@
       showToast('Foto lista. Presiona "Generar Simulación".');
     }
 
-    function compressForAI(dataUrl, maxDim = 768, quality = 0.8) {
+    function compressForAI(dataUrl, maxDim = 512, quality = 0.72) {
       return new Promise((resolve) => {
         const img = new Image();
         img.onload = () => {
@@ -844,7 +1041,6 @@
       btn.disabled = true;
 
       try {
-        // Optimizado a 512px y calidad 0.72 para reducir latencia de subida y respuesta
         const optimizedDataUrl = await compressForAI(capturedDataUrl, 512, 0.72);
         const base64Data = optimizedDataUrl.split(',')[1] || '';
         const mimeMatch = optimizedDataUrl.match(/^data:(image\/[a-zA-Z+]+);base64,/);
