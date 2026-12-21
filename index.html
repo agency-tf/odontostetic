@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Odontostetic by Danny Paredes · Quito</title>
   <meta name="description" content="Odontología estética y general en Quito. Simulador de sonrisa con IA, carillas, blanqueamiento y portal clínico 360." />
-  <meta name="theme-color" content="#111827" />
+  <meta name="theme-color" content="#0f766e" />
 
   <!-- Soporte para instalar en iPhone (iOS) y Android (PWA) -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -93,9 +93,7 @@
 
       <!-- Instrucciones iPhone (Safari) -->
       <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-        <p class="text-xs font-extrabold text-slate-900 flex items-center gap-2">
-          <span>En iPhone (Safari):</span>
-        </p>
+        <p class="text-xs font-extrabold text-slate-900">En iPhone (Safari):</p>
         <ol class="text-xs text-slate-600 space-y-1.5 list-decimal list-inside">
           <li>Toca el botón <strong>Compartir</strong> (cuadrado con flecha hacia arriba) abajo en Safari.</li>
           <li>Desliza y elige <strong>"Agregar a pantalla de inicio"</strong>.</li>
@@ -222,7 +220,7 @@
 
     <!-- ==================== VIEW: HOME ==================== -->
     <section id="view-home" class="space-y-16 sm:space-y-24">
-      <!-- Hero Luminoso (igual a tu captura) -->
+      <!-- Hero Luminoso -->
       <div class="rounded-[2.2rem] overflow-hidden bg-gradient-to-br from-white via-[#f7fdfd] to-[#eef9f8] border border-teal-100 shadow-lg shadow-teal-900/5 grid grid-cols-1 lg:grid-cols-12 items-center relative">
         <div class="lg:col-span-6 p-7 sm:p-11 lg:p-14 space-y-5">
           <span class="inline-flex w-fit items-center px-3.5 py-1.5 rounded-full bg-teal-50 border border-teal-200/80 text-teal-800 text-[11px] sm:text-xs font-semibold">
@@ -489,86 +487,130 @@
     </section>
 
     <!-- ==================== VIEW: SIMULATOR ==================== -->
-    <section id="view-simulator" class="hidden-view space-y-8">
+    <section id="view-simulator" class="hidden-view space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 class="text-3xl font-extrabold text-brand-950">Simulador de Sonrisa IA</h2>
-          <p class="text-sm text-slate-600 mt-1">Usa tu cámara en vivo o sube una fotografía frontal para visualizar tu nuevo diseño.</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-950">Simulador de Sonrisa IA</h2>
+          <p class="text-sm text-slate-600 mt-1">Sigue 3 pasos sencillos para ver tu antes y después.</p>
         </div>
-        <button type="button" onclick="resetSimulator()" class="w-fit px-4 py-2 rounded-xl bg-white border border-brand-200 hover:bg-brand-50 text-xs font-bold text-brand-900">
-          Reiniciar
+        <button type="button" onclick="resetSimulator()" class="w-fit inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border-2 border-brand-200 hover:bg-brand-50 text-xs font-extrabold text-brand-900 shadow-sm">
+          ↻ Reiniciar
         </button>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <div class="lg:col-span-7 space-y-4">
-          <div class="relative aspect-[4/3] w-full rounded-[2rem] bg-brand-950 overflow-hidden shadow-2xl border border-brand-800 flex items-center justify-center">
-            <video id="sim-video" autoplay playsinline muted class="hidden w-full h-full object-cover"></video>
-            <div id="sim-guide" class="hidden pointer-events-none absolute inset-0 flex items-center justify-center">
-              <div class="w-56 h-72 rounded-full border-2 border-dashed border-brand-200/80"></div>
-            </div>
-            <button id="btn-capture" type="button" onclick="capturePhoto()" class="hidden absolute bottom-5 left-1/2 -translate-x-1/2 px-6 py-3 rounded-full bg-brand-500 hover:bg-brand-400 text-white font-bold text-sm shadow-xl">
-              Capturar sonrisa
-            </button>
+      <!-- Indicador de pasos simple -->
+      <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-3 text-[11px] sm:text-xs font-bold">
+        <span id="step-pill-1" class="px-3 py-1.5 rounded-full bg-brand-600 text-white">1. Tu foto</span>
+        <span class="text-slate-300">→</span>
+        <span id="step-pill-2" class="px-3 py-1.5 rounded-full bg-white text-slate-400 border border-brand-100">2. Estilo</span>
+        <span class="text-slate-300">→</span>
+        <span id="step-pill-3" class="px-3 py-1.5 rounded-full bg-white text-slate-400 border border-brand-100">3. Blancura</span>
+        <span class="text-slate-300">→</span>
+        <span id="step-pill-4" class="px-3 py-1.5 rounded-full bg-white text-slate-400 border border-brand-100">4. Resultado</span>
+      </div>
 
-            <div id="sim-placeholder" class="text-center p-8 space-y-4">
-              <p class="text-white font-bold text-lg">Activa tu cámara o sube una foto frontal</p>
-              <p class="text-brand-200 text-xs max-w-sm mx-auto">Sonríe mostrando tus dientes con buena iluminación frontal para una mejor simulación.</p>
-              <div id="camera-error" class="hidden text-amber-200 text-xs font-semibold bg-amber-500/20 border border-amber-400/30 px-3 py-2 rounded-xl"></div>
-              <div class="flex flex-wrap justify-center gap-3 pt-2">
-                <button type="button" onclick="startCamera()" class="px-5 py-3 rounded-full bg-brand-500 hover:bg-brand-400 text-white font-bold text-sm">
-                  Abrir Cámara
-                </button>
-                <button type="button" onclick="document.getElementById('file-input').click()" class="px-5 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-sm">
-                  Subir Foto
-                </button>
-                <input id="file-input" type="file" accept="image/*" class="hidden" onchange="handleFileUpload(event)" />
-              </div>
-            </div>
-
-            <img id="sim-captured" class="hidden w-full h-full object-cover" alt="Foto capturada" />
-
-            <div id="sim-compare-wrap" class="hidden relative w-full h-full select-none">
-              <img id="sim-before" class="absolute inset-0 w-full h-full object-cover" alt="Antes" />
-              <div id="sim-after-clip" class="absolute inset-0 overflow-hidden" style="clip-path: inset(0 50% 0 0);">
-                <img id="sim-after" class="absolute inset-0 w-full h-full object-cover" alt="Después" />
-              </div>
-              <div id="sim-divider" class="absolute top-0 bottom-0 w-0.5 bg-brand-200 shadow-lg" style="left: 50%;"></div>
-              <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-brand-600 text-white text-[11px] font-bold" id="sim-badge-after">Después</span>
-              <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-brand-950/80 text-white text-[11px] font-bold">Antes</span>
-            </div>
+      <div class="max-w-3xl mx-auto space-y-6">
+        <!-- PASO 1: Cámara o subir foto -->
+        <div id="sim-step-photo" class="relative aspect-[4/3] w-full rounded-[2rem] bg-brand-950 overflow-hidden shadow-2xl border border-brand-800 flex items-center justify-center">
+          <video id="sim-video" autoplay playsinline muted class="hidden w-full h-full object-cover"></video>
+          <div id="sim-guide" class="hidden pointer-events-none absolute inset-0 flex items-center justify-center">
+            <div class="w-56 h-72 rounded-full border-2 border-dashed border-brand-200/80"></div>
           </div>
+          <button id="btn-capture" type="button" onclick="capturePhoto()" class="hidden absolute bottom-5 left-1/2 -translate-x-1/2 px-7 py-3.5 rounded-full bg-brand-500 hover:bg-brand-400 text-white font-extrabold text-sm shadow-xl">
+            Capturar sonrisa
+          </button>
 
-          <div id="sim-slider-bar" class="hidden bg-white rounded-2xl p-4 border border-brand-200 items-center gap-4">
-            <span class="text-xs font-bold text-brand-900 shrink-0">Comparar antes / después</span>
-            <input type="range" min="0" max="100" value="50" oninput="updateCompare(this.value)" class="w-full accent-brand-600" />
+          <div id="sim-placeholder" class="text-center p-6 sm:p-10 space-y-4">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-brand-900 border border-brand-700 text-brand-200 flex items-center justify-center text-2xl shadow-lg">
+              📷
+            </div>
+            <h3 class="text-white font-extrabold text-lg sm:text-xl">Toma o sube tu foto frontal</h3>
+            <p class="text-brand-100/80 text-xs max-w-sm mx-auto">
+              Sonríe mostrando tus dientes con buena iluminación para obtener la mejor simulación con IA.
+            </p>
+            <p id="camera-error" class="hidden text-amber-200 text-xs font-semibold bg-amber-500/20 border border-amber-400/30 px-3 py-2 rounded-xl"></p>
+            <div class="flex flex-wrap justify-center gap-3 pt-2">
+              <button type="button" onclick="startCamera()" class="px-6 py-3 rounded-full bg-brand-500 hover:bg-brand-400 text-white font-extrabold text-sm shadow-lg">
+                Abrir Cámara
+              </button>
+              <button type="button" onclick="document.getElementById('file-input').click()" class="px-6 py-3 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/25 font-bold text-sm">
+                Subir Foto
+              </button>
+              <input id="file-input" type="file" accept="image/*" onchange="handleFileUpload(event)" class="hidden" />
+            </div>
           </div>
         </div>
 
-        <div class="lg:col-span-5 space-y-6">
-          <div class="bg-white rounded-[2rem] p-6 border border-brand-200 shadow-sm space-y-5">
-            <h3 class="font-extrabold text-lg text-brand-950">1. Elige tu estilo de sonrisa</h3>
-            <div id="preset-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-
-            <div class="space-y-2 pt-2">
-              <div class="flex justify-between text-xs font-bold">
-                <span class="text-slate-700">Intensidad de luminosidad</span>
-                <span id="whiteness-label" class="text-brand-600">65%</span>
-              </div>
-              <input id="whiteness-range" type="range" min="20" max="100" value="65" oninput="document.getElementById('whiteness-label').innerText = this.value + '%'" class="w-full accent-brand-600" />
+        <!-- PASO 2: Solo pregunta de estilo de sonrisa -->
+        <div id="sim-step-quiz" class="hidden bg-white rounded-[2rem] p-6 sm:p-8 border border-brand-200 shadow-xl space-y-6">
+          <div class="flex items-center gap-4 pb-4 border-b border-brand-100">
+            <img id="sim-thumb" class="w-16 h-16 rounded-2xl object-cover border border-brand-200 shrink-0" alt="Tu foto" />
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-brand-600">Pregunta 1 de 2</span>
+              <h3 class="font-extrabold text-lg sm:text-xl text-brand-950">¿Cómo te gustaría tu sonrisa?</h3>
+              <p class="text-xs text-slate-500">Toca una opción para continuar.</p>
             </div>
+          </div>
 
-            <button id="btn-simulate" type="button" onclick="runSimulation()" disabled class="w-full py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 disabled:bg-slate-200 disabled:text-slate-400 text-white font-extrabold text-sm shadow-lg shadow-brand-600/20">
-              Generar Simulación
+          <div id="preset-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- PASO 3: Solo pregunta de blancura + Generar -->
+        <div id="sim-step-whiteness" class="hidden bg-white rounded-[2rem] p-6 sm:p-8 border border-brand-200 shadow-xl space-y-6">
+          <div class="flex items-center justify-between gap-4 pb-4 border-b border-brand-100">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-brand-600">Pregunta 2 de 2</span>
+              <h3 class="font-extrabold text-lg sm:text-xl text-brand-950">¿Qué tan blanco?</h3>
+              <p id="selected-style-summary" class="text-xs text-slate-500 mt-0.5">Estilo elegido: Natural Armónico (B1)</p>
+            </div>
+            <button type="button" onclick="setSimStep(2)" class="px-3.5 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-800 border border-brand-200 text-xs font-bold shrink-0">
+              ← Atrás
             </button>
           </div>
 
+          <div class="space-y-4">
+            <div class="flex justify-between items-center text-sm font-extrabold">
+              <span class="text-brand-950">Nivel de luminosidad</span>
+              <span id="whiteness-label" class="text-brand-600">65%</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5">
+              <button type="button" onclick="setWhitenessQuick(40)" class="py-3 rounded-xl bg-brand-50 hover:bg-brand-100 border border-brand-200 text-xs font-bold text-brand-900">Natural</button>
+              <button type="button" onclick="setWhitenessQuick(65)" class="py-3 rounded-xl bg-brand-50 hover:bg-brand-100 border border-brand-200 text-xs font-bold text-brand-900">Luminoso</button>
+              <button type="button" onclick="setWhitenessQuick(90)" class="py-3 rounded-xl bg-brand-50 hover:bg-brand-100 border border-brand-200 text-xs font-bold text-brand-900">Blanco Pro</button>
+            </div>
+            <input id="whiteness-range" type="range" min="20" max="100" value="65" oninput="document.getElementById('whiteness-label').innerText = this.value + '%'" class="w-full accent-brand-600" />
+          </div>
+
+          <button id="btn-simulate" type="button" onclick="runSimulation()" class="w-full py-4 rounded-2xl bg-brand-600 hover:bg-brand-700 disabled:bg-slate-200 disabled:text-slate-400 text-white font-extrabold text-sm shadow-lg shadow-brand-600/20">
+            ✨ Generar Simulación
+          </button>
+        </div>
+
+        <!-- PASO 4: Solo Resultado Antes / Después -->
+        <div id="sim-step-result" class="hidden space-y-5">
+          <div class="relative aspect-[4/3] w-full rounded-[2rem] bg-brand-950 overflow-hidden shadow-2xl border border-brand-800 select-none">
+            <img id="sim-before" class="absolute inset-0 w-full h-full object-cover" alt="Antes" />
+            <div id="sim-after-clip" class="absolute inset-0 overflow-hidden" style="clip-path: inset(0 50% 0 0);">
+              <img id="sim-after" class="absolute inset-0 w-full h-full object-cover" alt="Después" />
+            </div>
+            <div id="sim-divider" class="absolute top-0 bottom-0 w-0.5 bg-brand-200 shadow-lg" style="left: 50%;"></div>
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-brand-600 text-white text-[11px] font-bold" id="sim-badge-after">Después</span>
+            <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-brand-950/80 text-white text-[11px] font-bold">Antes</span>
+          </div>
+
+          <div id="sim-slider-bar" class="bg-white rounded-2xl p-4 border border-brand-200 flex items-center gap-4 shadow-sm">
+            <span class="text-xs font-bold text-brand-900 shrink-0">Desliza para comparar</span>
+            <input type="range" min="0" max="100" value="50" oninput="updateCompare(this.value)" class="w-full accent-brand-600" />
+          </div>
+
           <form onsubmit="submitLead(event)" class="gradient-brand text-white rounded-[2rem] p-6 space-y-4 shadow-xl">
-            <h3 class="font-extrabold text-base">2. Envía tu simulación a la clínica</h3>
+            <h3 class="font-extrabold text-base">¿Te gustó el resultado? Envía tu simulación</h3>
             <p class="text-xs text-brand-100">Un especialista revisará tu caso y te contactará para agendar tu valoración.</p>
-            <input id="lead-name" type="text" required placeholder="Tu nombre completo" class="w-full px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-sm placeholder:text-brand-100 outline-none" />
-            <input id="lead-phone" type="tel" required placeholder="WhatsApp / Teléfono" class="w-full px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-sm placeholder:text-brand-100 outline-none" />
-            <button type="submit" class="w-full py-3 rounded-xl bg-white hover:bg-brand-50 text-brand-900 font-extrabold text-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input id="lead-name" type="text" required placeholder="Tu nombre completo" class="w-full px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-sm placeholder:text-brand-100 outline-none" />
+              <input id="lead-phone" type="tel" required placeholder="WhatsApp / Teléfono" class="w-full px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-sm placeholder:text-brand-100 outline-none" />
+            </div>
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-white hover:bg-brand-50 text-brand-900 font-extrabold text-sm">
               Solicitar valoración gratuita
             </button>
           </form>
@@ -762,8 +804,8 @@
         description: 'Simulador de Sonrisa IA y Portal Clínico 360 en Quito',
         start_url: '.',
         display: 'standalone',
-        background_color: '#0b3236',
-        theme_color: '#0b3236',
+        background_color: '#0f766e',
+        theme_color: '#0f766e',
         icons: [
           { src: iconUrl, sizes: '192x192', type: 'image/jpeg' },
           { src: iconUrl, sizes: '512x512', type: 'image/jpeg' }
@@ -927,6 +969,9 @@
     function selectPreset(id) {
       selectedPreset = PRESETS.find(p => p.id === id) || PRESETS[0];
       renderPresets();
+      const summary = document.getElementById('selected-style-summary');
+      if (summary) summary.innerText = `Estilo elegido: ${selectedPreset.name} (${selectedPreset.shade})`;
+      setSimStep(3);
     }
 
     async function startCamera() {
@@ -979,17 +1024,6 @@
       reader.readAsDataURL(file);
     }
 
-    function showCaptured() {
-      document.getElementById('sim-placeholder').classList.add('hidden');
-      document.getElementById('sim-compare-wrap').classList.add('hidden');
-      document.getElementById('sim-slider-bar').classList.add('hidden');
-      const img = document.getElementById('sim-captured');
-      img.src = capturedDataUrl;
-      img.classList.remove('hidden');
-      document.getElementById('btn-simulate').disabled = false;
-      showToast('Foto lista. Presiona "Generar Simulación".');
-    }
-
     function compressForAI(dataUrl, maxDim = 512, quality = 0.72) {
       return new Promise((resolve) => {
         const img = new Image();
@@ -1005,26 +1039,50 @@
               h = maxDim;
             }
           }
-          const c = document.createElement('canvas');
-          c.width = w;
-          c.height = h;
-          const ctx = c.getContext('2d');
-          ctx.drawImage(img, 0, 0, w, h);
-          resolve(c.toDataURL('image/jpeg', quality));
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL('image/jpeg', quality));
         };
         img.onerror = () => resolve(dataUrl);
         img.src = dataUrl;
       });
     }
 
+    function setSimStep(step) {
+      document.getElementById('sim-step-photo').classList.toggle('hidden', step !== 1);
+      document.getElementById('sim-step-quiz').classList.toggle('hidden', step !== 2);
+      document.getElementById('sim-step-whiteness').classList.toggle('hidden', step !== 3);
+      document.getElementById('sim-step-result').classList.toggle('hidden', step !== 4);
+
+      [1, 2, 3, 4].forEach(n => {
+        const pill = document.getElementById('step-pill-' + n);
+        if (!pill) return;
+        pill.className = n === step
+          ? 'px-3 py-1.5 rounded-full bg-brand-600 text-white shadow-sm'
+          : (n < step
+              ? 'px-3 py-1.5 rounded-full bg-brand-100 text-brand-800 border border-brand-200'
+              : 'px-3 py-1.5 rounded-full bg-white text-slate-400 border border-brand-100');
+      });
+    }
+
+    function setWhitenessQuick(val) {
+      document.getElementById('whiteness-range').value = val;
+      document.getElementById('whiteness-label').innerText = val + '%';
+    }
+
+    function showCaptured() {
+      document.getElementById('sim-thumb').src = capturedDataUrl;
+      setSimStep(2);
+      showToast('Foto lista. Ahora elige cómo te gustaría tu sonrisa.');
+    }
+
     function resetSimulator() {
       stopCamera();
       capturedDataUrl = null;
-      document.getElementById('sim-captured').classList.add('hidden');
-      document.getElementById('sim-compare-wrap').classList.add('hidden');
-      document.getElementById('sim-slider-bar').classList.add('hidden');
       document.getElementById('sim-placeholder').classList.remove('hidden');
-      document.getElementById('btn-simulate').disabled = true;
+      setSimStep(1);
     }
 
     async function runSimulation() {
@@ -1068,20 +1126,17 @@
           throw new Error(result?.error || `Error HTTP ${response.status}`);
         }
 
-        document.getElementById('sim-captured').classList.add('hidden');
         document.getElementById('sim-before').src = capturedDataUrl;
         document.getElementById('sim-after').src = result.image;
         document.getElementById('sim-badge-after').innerText = `Después IA (${selectedPreset.shade})`;
-        document.getElementById('sim-compare-wrap').classList.remove('hidden');
-        const bar = document.getElementById('sim-slider-bar');
-        bar.classList.remove('hidden');
-        bar.classList.add('flex');
+        updateCompare(50);
+        setSimStep(4);
         showToast('¡Diseño de sonrisa IA listo! Desliza para comparar antes y después.');
       } catch (err) {
         console.error('Error llamando a Supabase simulate-smile:', err);
         showToast(`Error IA (Supabase): ${err.message}`, 'error');
       } finally {
-        btn.innerText = 'Generar Simulación';
+        btn.innerText = '✨ Generar Simulación';
         btn.disabled = false;
       }
     }
